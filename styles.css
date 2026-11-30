@@ -128,6 +128,19 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
+.readme-desktop-icon {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.readme-desktop-icon:hover,
+.readme-desktop-icon:focus-visible {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+
 .icon-art {
   display: grid;
   place-items: center;
@@ -153,6 +166,10 @@ a:focus-visible {
 
 .icon-home {
   color: #f4d378;
+}
+
+.icon-readme {
+  color: #d7e8e8;
 }
 
 .icon-definitions {
@@ -287,6 +304,11 @@ a:focus-visible {
   left: clamp(16px, calc(50vw - 95px), 58vw);
 }
 
+#readme-app {
+  top: clamp(20px, calc(50vh - 180px), 45vh);
+  left: clamp(16px, calc(50vw - 280px), 50vw);
+}
+
 #computer-app.is-maximized,
 #about-app.is-maximized,
 #projects-app.is-maximized,
@@ -308,6 +330,39 @@ a:focus-visible {
 .app-window .app-content {
   max-height: 72vh;
   overflow: auto;
+}
+
+.readme-app-content {
+  padding: 0;
+  background: #d4d3c8;
+}
+
+.readme-text {
+  display: block;
+  width: 100%;
+  height: 210px;
+  padding: 14px;
+  border: 0;
+  border-bottom: 1px solid #92938c;
+  border-radius: 0;
+  color: #222b2c;
+  background: #fffef9;
+  font: 13px/1.6 "Courier New", monospace;
+  white-space: pre-wrap;
+  resize: none;
+}
+
+.readme-text:focus {
+  outline: 0;
+}
+
+.readme-statusbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+  color: #586762;
+  font-size: 9px;
 }
 
 .app-window.is-maximized .app-content {
@@ -990,6 +1045,59 @@ h2 {
 .tray-symbol {
   color: #3b8280;
   font-size: 15px;
+}
+
+.tray-language {
+  display: grid;
+  place-items: center;
+  min-width: 29px;
+  height: 23px;
+  padding: 0 4px;
+  border: 1px solid #a2aaa0;
+  color: #405655;
+  background: #e4e6dc;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.battery-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #455b5b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.battery-indicator[hidden],
+#battery-charging[hidden] {
+  display: none;
+}
+
+.battery-icon {
+  width: 20px;
+  height: 12px;
+  overflow: visible;
+}
+
+.battery-outline,
+.battery-terminal {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.battery-level {
+  fill: #387c62;
+}
+
+.battery-indicator.is-low .battery-level {
+  fill: #c33f38;
+}
+
+.battery-indicator.is-charging .battery-level {
+  fill: #287c79;
 }
 
 .start-menu {
@@ -1815,7 +1923,8 @@ button.game-folder-card:focus-visible {
   #computer-app,
   #about-app,
   #projects-app,
-  #games-app {
+  #games-app,
+  #readme-app {
     top: 8vh;
     left: 12px;
     width: calc(100vw - 24px);

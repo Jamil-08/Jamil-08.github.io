@@ -41,6 +41,10 @@
           <span>Games</span>
         </button>
       </div>
+      <button class="desktop-icon readme-desktop-icon" type="button" data-open-app="readme" aria-label="Open READ ME in Notepad">
+        <span class="icon-art icon-readme" aria-hidden="true">▤</span>
+        <span>READ ME</span>
+      </button>
 
       <div class="desktop-sticker sticker-top" aria-hidden="true">✳<br>98</div>
       <div class="desktop-sticker sticker-bottom" aria-hidden="true">GOOD<br>VIBES<br>ONLY</div>
@@ -164,6 +168,22 @@
               <span class="github-mark" aria-hidden="true">⌘</span> Source on GitHub ↗
             </a>
           </footer>
+        </div>
+      </section>
+
+      <section class="window app-window" id="readme-app" data-window-id="readme" aria-label="READ ME in Notepad" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▤</span><span>READ ME - Notepad</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize READ ME">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize window">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close READ ME">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
+        <div class="app-content readme-app-content">
+          <textarea class="readme-text" aria-label="READ ME text" readonly spellcheck="false">To open my personal website press JAMIL.EXE and every folder and button you see are interactable</textarea>
+          <div class="readme-statusbar"><span>Ln 1, Col 1</span><span>Notepad · Windows 98</span></div>
         </div>
       </section>
 
@@ -336,6 +356,16 @@
         </button>
         <div class="system-tray">
           <span class="tray-symbol" aria-hidden="true">◖</span>
+          <span class="tray-language" id="language-indicator" lang="en" aria-label="Website language: English" title="Website language: English">ENG</span>
+          <span class="battery-indicator" id="battery-indicator" role="img" aria-label="Device battery status" hidden>
+            <svg class="battery-icon" viewBox="0 0 24 14" aria-hidden="true" focusable="false">
+              <rect class="battery-outline" x="1" y="2" width="19" height="10" rx="1"/>
+              <rect class="battery-level" id="battery-level" x="3" y="4" width="15" height="6" rx=".5"/>
+              <path class="battery-terminal" d="M22 5v4"/>
+            </svg>
+            <span id="battery-percent">--%</span>
+            <span id="battery-charging" aria-hidden="true" hidden>⚡</span>
+          </span>
           <time id="clock" aria-label="Current time">--:--</time>
         </div>
       </footer>

@@ -16,6 +16,10 @@ const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
+const batteryIndicator = document.querySelector("#battery-indicator");
+const batteryLevel = document.querySelector("#battery-level");
+const batteryPercent = document.querySelector("#battery-percent");
+const batteryCharging = document.querySelector("#battery-charging");
 const gamesLibrary = document.querySelector("#games-library");
 const gamePanels = [...document.querySelectorAll("[data-game-panel]")].map((panel) => ({
   id: panel.dataset.gamePanel,
@@ -513,7 +517,43 @@ function updateClock() {
   }).format(new Date());
 }
 
+function updateBatteryIndicator(battery) {
+  if (!Number.isFinite(battery.level)) {
+    console.warn("Battery API returned a non-finite battery level.");
+    return;
+  }
+
+  const level = Math.max(0, Math.min(1, battery.level));
+  const percent = Math.round(level * 100);
+  const charging = battery.charging;
+  batteryLevel.setAttribute("width", String(15 * level));
+  batteryPercent.textContent = `${percent}%`;
+  batteryIndicator.classList.toggle("is-low", percent <= 20);
+  batteryIndicator.classList.toggle("is-charging", charging);
+  batteryIndicator.title = `Battery ${percent}% · ${charging ? "charging" : "discharging"}`;
+  batteryIndicator.setAttribute("aria-label", `Battery ${percent}%, ${charging ? "charging" : "discharging"}`);
+  batteryCharging.hidden = !charging;
+  batteryIndicator.hidden = false;
+}
+
+async function initializeBatteryIndicator() {
+  if (typeof navigator.getBattery !== "function") return;
+
+  let battery;
+  try {
+    battery = await navigator.getBattery();
+  } catch (error) {
+    console.warn("Could not read the device battery status.", error);
+    return;
+  }
+
+  updateBatteryIndicator(battery);
+  battery.addEventListener("levelchange", () => updateBatteryIndicator(battery));
+  battery.addEventListener("chargingchange", () => updateBatteryIndicator(battery));
+}
+
 updateClock();
+initializeBatteryIndicator();
 window.setInterval(updateClock, 30_000);
 
 const navLinks = document.querySelectorAll(".nav-link[href^='#']");
