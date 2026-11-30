@@ -1356,7 +1356,7 @@ h2 {
   inset: 0;
   overflow: hidden;
   color: #e9e3d5;
-  background: #17191a;
+  background: #242a2c;
   animation: shutdown-zoom-out .95s cubic-bezier(.18, .72, .24, 1) both;
   transform-origin: center;
 }
@@ -1367,72 +1367,10 @@ h2 {
   min-height: 100vh;
   min-height: 100dvh;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   overflow: hidden;
   padding: 22px clamp(18px, 5vw, 70px) 18px;
-  background:
-    radial-gradient(ellipse at 75% 47%, rgba(201, 140, 78, .17), transparent 34%),
-    radial-gradient(ellipse at 18% 72%, rgba(45, 98, 102, .16), transparent 35%),
-    linear-gradient(160deg, #1d272c 0%, #303431 54%, #222523 100%);
-}
-
-.shutdown-room::before,
-.shutdown-room::after {
-  position: absolute;
-  z-index: 0;
-  right: -5vw;
-  bottom: -27vh;
-  left: -5vw;
-  height: 48vh;
-  border-top: 1px solid rgba(226, 190, 139, .1);
-  background:
-    repeating-linear-gradient(3deg, transparent 0 42px, rgba(226, 190, 139, .035) 43px, transparent 45px),
-    linear-gradient(180deg, rgba(113, 78, 51, .22), rgba(22, 22, 21, .5));
-  content: "";
-  pointer-events: none;
-}
-
-.shutdown-room::after {
-  z-index: 1;
-  right: -12vw;
-  bottom: 11vh;
-  left: auto;
-  width: 25vw;
-  height: 33vh;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(215, 162, 97, .075);
-  filter: blur(35px);
-}
-
-.room-topline,
-.room-bottomline {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: #a8b5a8;
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-  letter-spacing: .16em;
-}
-
-.room-topline i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin: 0 6px;
-  border-radius: 50%;
-  background: #d6ad70;
-  box-shadow: 0 0 11px rgba(235, 190, 118, .75);
-}
-
-.room-topline > span:last-child {
-  color: #8d9990;
-  font-size: 8px;
-  letter-spacing: .1em;
+  background: #242a2c;
 }
 
 .shutdown-screen-content {
@@ -1498,6 +1436,15 @@ h2 {
   pointer-events: none;
 }
 
+.monitor-screen-anchor {
+  position: absolute;
+  top: 14.74%;
+  left: 34.18%;
+  width: 32.82%;
+  height: 28.03%;
+  pointer-events: none;
+}
+
 .mac-screen {
   opacity: 0;
   transition: opacity .16s ease;
@@ -1514,6 +1461,14 @@ h2 {
 
 .shutdown-screen.is-booting .mac-screen-boot,
 .shutdown-screen.is-desktop .mac-screen-desktop {
+  opacity: 1;
+}
+
+.shutdown-screen.is-zooming-in .mac-screen-desktop {
+  opacity: 0;
+}
+
+.shutdown-screen.is-zooming-in .mac-screen-site {
   opacity: 1;
 }
 
@@ -1626,24 +1581,10 @@ h2 {
   font-size: 10px;
 }
 
-.room-bottomline {
-  color: #8d9990;
-  font-size: 8px;
-}
-
-.room-bottomline b {
-  padding: 0 6px;
-  color: #d6ad70;
-}
-
-.room-bottomline i {
-  margin-left: 6px;
-  color: #d6ad70;
-  font-style: normal;
-}
-
-.shutdown-screen.is-returning {
-  animation: shutdown-zoom-back .82s cubic-bezier(.68, 0, .84, .34) both;
+.shutdown-screen.is-zooming-in {
+  transform-origin: top left;
+  animation: monitor-zoom-into-site 1.2s cubic-bezier(.72, 0, .92, .42) both;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -1676,8 +1617,13 @@ h2 {
   to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
-@keyframes shutdown-zoom-back {
-  to { opacity: 0; transform: scale(1.17); filter: blur(3px); }
+@keyframes monitor-zoom-into-site {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  72% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--monitor-x), var(--monitor-y)) scale(var(--monitor-zoom));
+  }
 }
 
 @keyframes scene-copy-in {
@@ -1697,12 +1643,6 @@ h2 {
 @media (max-width: 760px) {
   .shutdown-room {
     padding: 14px 14px 12px;
-  }
-
-  .room-topline,
-  .room-bottomline {
-    font-size: 7px;
-    letter-spacing: .1em;
   }
 
   .shutdown-screen-content {
@@ -1796,10 +1736,6 @@ h2 {
 }
 
 @media (max-width: 540px) {
-  .room-topline > span:last-child {
-    font-size: 7px;
-  }
-
   .shutdown-status {
     max-width: 340px;
     padding: 0 8px;
@@ -1814,10 +1750,6 @@ h2 {
 
   .switch-hint {
     font-size: 5px;
-  }
-
-  .room-bottomline span:last-child {
-    display: none;
   }
 
   .desktop {

@@ -5,6 +5,7 @@ const startMenu = document.querySelector("#start-menu");
 const taskbarApps = document.querySelector(".taskbar-apps");
 const shutdownConfirm = document.querySelector("#shutdown-confirm");
 const shutdownScreen = document.querySelector("#shutdown-screen");
+const monitorScreen = document.querySelector(".monitor-screen-anchor");
 const shutdownStatus = document.querySelector("#shutdown-status");
 const shutdownSafe = document.querySelector("#shutdown-safe");
 const powerOnButton = document.querySelector("#power-on-button");
@@ -152,9 +153,15 @@ function restoreDesktop() {
     updateMaximizeButton(appWindow);
     updateTaskbarButton(appWindow);
   });
+  siteWindow.classList.add("is-maximized");
+  siteWindow.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "instant" });
   desktopMessage.hidden = true;
   shutdownScreen.hidden = true;
-  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-zooming-in");
+  shutdownScreen.style.removeProperty("--monitor-zoom");
+  shutdownScreen.style.removeProperty("--monitor-x");
+  shutdownScreen.style.removeProperty("--monitor-y");
   powerOnButton.disabled = false;
   sceneEyebrow.textContent = "POWERING DOWN";
   sceneHeading.textContent = "Good night, Macintosh.";
@@ -220,15 +227,45 @@ document.querySelector("#cancel-shutdown").addEventListener("click", cancelShutd
 document.querySelector("#cancel-shutdown-button").addEventListener("click", cancelShutdown);
 
 function returnToWebsite() {
-  shutdownScreen.classList.add("is-returning");
-  bootTimer = window.setTimeout(restoreDesktop, 850);
+  windows.forEach((appWindow) => {
+    if (appWindow === siteWindow) {
+      appWindow.hidden = false;
+      appWindow.classList.remove("is-minimized", "is-closed", "is-closing");
+      appWindow.classList.add("is-maximized");
+      appWindow.scrollTop = 0;
+      updateMaximizeButton(appWindow);
+    } else {
+      appWindow.classList.remove("is-minimized", "is-closed", "is-closing", "is-maximized");
+      appWindow.hidden = true;
+    }
+    updateTaskbarButton(appWindow);
+  });
+  desktopMessage.hidden = true;
+  window.scrollTo({ top: 0, behavior: "instant" });
+  focusWindow(siteWindow);
+
+  const screenBounds = monitorScreen.getBoundingClientRect();
+  const zoom = Math.max(window.innerWidth / screenBounds.width, window.innerHeight / screenBounds.height);
+  const offsetX = (window.innerWidth - screenBounds.width * zoom) / 2 - screenBounds.left * zoom;
+  const offsetY = (window.innerHeight - screenBounds.height * zoom) / 2 - screenBounds.top * zoom;
+  shutdownScreen.style.setProperty("--monitor-zoom", zoom.toString());
+  shutdownScreen.style.setProperty("--monitor-x", `${offsetX}px`);
+  shutdownScreen.style.setProperty("--monitor-y", `${offsetY}px`);
+  sceneEyebrow.textContent = "YOUR DESKTOP";
+  sceneHeading.textContent = "Back to your desktop.";
+  shutdownStatus.textContent = "Following the picture on the screen...";
+  shutdownSafe.textContent = "Welcome home.";
+  sceneFootnote.textContent = "";
+  shutdownScreen.classList.remove("is-desktop");
+  shutdownScreen.classList.add("is-zooming-in");
+  bootTimer = window.setTimeout(restoreDesktop, 1300);
 }
 
 function startBootSequence() {
   window.clearTimeout(shutdownTimer);
   window.clearTimeout(bootTimer);
   powerOnButton.disabled = true;
-  shutdownScreen.classList.remove("is-returning");
+  shutdownScreen.classList.remove("is-zooming-in");
   shutdownScreen.classList.add("is-booting");
   sceneEyebrow.textContent = "STARTING UP";
   sceneHeading.textContent = "The little Macintosh is waking up.";
@@ -254,7 +291,7 @@ function startBootSequence() {
 document.querySelector("#confirm-shutdown").addEventListener("click", () => {
   const isRestart = document.querySelector('input[name="shutdown-choice"]:checked').value === "restart";
   shutdownConfirm.hidden = true;
-  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-zooming-in");
   powerOnButton.disabled = false;
   sceneEyebrow.textContent = isRestart ? "RESTARTING" : "POWERING DOWN";
   sceneHeading.textContent = isRestart ? "One moment, Macintosh." : "Good night, Macintosh.";

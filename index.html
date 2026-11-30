@@ -270,11 +270,6 @@
 
       <section class="shutdown-screen" id="shutdown-screen" aria-label="Macintosh II shutdown scene" hidden>
         <div class="shutdown-room" id="shutdown-room">
-          <div class="room-topline">
-            <span>JAMIL'S RETRO LAB <i></i> SYSTEM 01</span>
-            <span id="room-clock">OCT 1998&nbsp; · &nbsp;9:41 PM</span>
-          </div>
-
           <div class="shutdown-screen-content">
             <p class="scene-eyebrow" id="scene-eyebrow">POWERING DOWN</p>
             <h2 class="scene-heading">Good night, Macintosh.</h2>
@@ -283,16 +278,8 @@
             <div class="macintosh-stage">
               <svg class="macintosh-illustration" viewBox="0 0 1100 760" role="img" aria-labelledby="mac-title mac-description">
                 <title id="mac-title">A detailed Macintosh II setup on a wooden desk</title>
-                <desc id="mac-description">A vintage beige CRT monitor, Macintosh II desktop computer, keyboard, mouse, floppy disks and desk lamp in a warm late-night study. The screen says it is safe to turn off the computer.</desc>
+                <desc id="mac-description">A vintage beige Macintosh II CRT monitor and desktop computer with keyboard and mouse, sitting alone on a wooden table. The screen says it is safe to turn off the computer.</desc>
                 <defs>
-                  <linearGradient id="room-wall" x2="0" y2="1">
-                    <stop stop-color="#29343a"/>
-                    <stop offset="1" stop-color="#46433c"/>
-                  </linearGradient>
-                  <radialGradient id="lamp-glow">
-                    <stop stop-color="#eebd70" stop-opacity=".42"/>
-                    <stop offset="1" stop-color="#eebd70" stop-opacity="0"/>
-                  </radialGradient>
                   <linearGradient id="desk-top" x2=".1" y2="1">
                     <stop stop-color="#926747"/>
                     <stop offset=".45" stop-color="#704c35"/>
@@ -327,9 +314,6 @@
                     <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
                     <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
                   </filter>
-                  <filter id="soft-lamp">
-                    <feGaussianBlur stdDeviation="18"/>
-                  </filter>
                   <pattern id="plastic-grain" width="5" height="5" patternUnits="userSpaceOnUse">
                     <circle cx="1" cy="1" r=".55" fill="#6e706b" opacity=".18"/>
                     <circle cx="4" cy="3" r=".45" fill="#fff" opacity=".2"/>
@@ -340,37 +324,7 @@
                   </pattern>
                 </defs>
 
-                <rect width="1100" height="760" fill="url(#room-wall)"/>
-                <path d="M0 0H1100V85H0Z" fill="#1e282e" opacity=".35"/>
-                <path d="M55 0V480M106 0V460M992 0V470M1043 0V480" stroke="#d1b58a" stroke-opacity=".06" stroke-width="2"/>
-                <ellipse cx="835" cy="269" rx="370" ry="296" fill="url(#lamp-glow)"/>
-                <ellipse cx="831" cy="278" rx="210" ry="188" fill="#e1ae67" opacity=".055" filter="url(#soft-lamp)"/>
-
-                <g opacity=".8">
-                  <path d="M70 279H223V290H70Z" fill="#211f1d"/>
-                  <path d="M79 278V191H215V278" fill="#303538" stroke="#837260" stroke-width="4"/>
-                  <path d="M89 201H204V268H89Z" fill="#7d705c"/>
-                  <path d="M98 211H195V263H98Z" fill="#d0bd9b" opacity=".6"/>
-                  <path d="M119 263V227M141 263V217M163 263V230" stroke="#423a32" stroke-width="5"/>
-                  <path d="M126 231H157" stroke="#efe2c5" stroke-width="3" opacity=".6"/>
-                </g>
-
-                <g opacity=".8">
-                  <path d="M883 175H1032V185H883Z" fill="#1e2426"/>
-                  <path d="M900 164V83H1015V164" fill="#5c4331"/>
-                  <path d="M908 92H1007V159H908Z" fill="#171f23"/>
-                  <path d="M915 99H1000V153H915Z" fill="#a96f43"/>
-                  <path d="M916 98L998 153M950 98L998 128" stroke="#e1b273" stroke-opacity=".35" stroke-width="2"/>
-                  <circle cx="1003" cy="96" r="3" fill="#e2bb8b"/>
-                </g>
-
-                <g>
-                  <path d="M898 377L921 258L936 255L922 378" fill="#272b2c"/>
-                  <path d="M888 260Q926 220 970 260L953 278H902Z" fill="#c59a5e"/>
-                  <path d="M903 258Q928 238 958 258" fill="none" stroke="#f1d29a" stroke-width="3" opacity=".65"/>
-                  <ellipse cx="927" cy="383" rx="51" ry="9" fill="#28292a"/>
-                  <ellipse cx="927" cy="380" rx="48" ry="7" fill="#8a6c4b"/>
-                </g>
+                <rect width="1100" height="760" fill="#242a2c"/>
 
                 <path d="M0 484H1100V760H0Z" fill="#282521"/>
                 <path d="M0 493L1100 480V660L0 682Z" fill="url(#desk-top)"/>
@@ -379,7 +333,7 @@
                 <path d="M48 728L64 728V760H48ZM1031 700L1048 700V760H1031Z" fill="#342921"/>
                 <path d="M0 651L1100 631" stroke="#c28c57" stroke-opacity=".4" stroke-width="4"/>
 
-                <ellipse cx="551" cy="547" rx="365" ry="48" fill="#17191a" opacity=".57" filter="url(#soft-lamp)"/>
+                <ellipse cx="551" cy="547" rx="365" ry="48" fill="#17191a" opacity=".48"/>
 
                 <g filter="url(#hardware-shadow)">
                   <path d="M267 405L842 417L902 452L318 443Z" fill="#f3f0e2" stroke="#898a80" stroke-width="3"/>
@@ -465,6 +419,35 @@
                   <text x="702" y="233" fill="#414641" text-anchor="middle" font-size="6" font-family="Geneva, Arial, sans-serif">Notes</text>
                 </g>
 
+                <g class="mac-screen mac-screen-site" aria-hidden="true">
+                  <rect x="376" y="112" width="361" height="213" fill="#f5f2e9"/>
+                  <path d="M376 112H737V130H376Z" fill="#176f72"/>
+                  <circle cx="386" cy="121" r="3" fill="#efcf77"/>
+                  <text x="394" y="124" fill="#fffdf2" font-size="7" font-family="Arial, sans-serif" font-weight="700">JAMIL.EXE — personal website</text>
+                  <path d="M376 130H737V148H376Z" fill="#e7e5d9"/>
+                  <text x="389" y="142" fill="#364446" font-size="7" font-family="Arial, sans-serif">Home&nbsp;&nbsp;&nbsp; About&nbsp;&nbsp;&nbsp; Projects</text>
+                  <text x="393" y="179" fill="#1a2e32" font-size="25" font-family="Arial, sans-serif" font-weight="700" letter-spacing="-1">Hi, I'm Jamil.</text>
+                  <path d="M393 186H505" stroke="#e9c963" stroke-width="3"/>
+                  <text x="394" y="202" fill="#283a3b" font-size="9" font-family="Arial, sans-serif" font-weight="700">A first version of my personal website.</text>
+                  <text x="394" y="216" fill="#647476" font-size="7" font-family="Arial, sans-serif">This is where my story goes.</text>
+                  <text x="394" y="227" fill="#647476" font-size="7" font-family="Arial, sans-serif">Still writing it in my own words.</text>
+                  <rect x="393" y="239" width="82" height="18" fill="#176f72"/>
+                  <text x="402" y="251" fill="#fffdf2" font-size="7" font-family="Arial, sans-serif" font-weight="700">Open my profile →</text>
+                  <path d="M620 156L710 159L705 237L616 234Z" fill="#5daeb0"/>
+                  <path d="M620 156L710 159V174L620 171Z" fill="#d9edc9"/>
+                  <circle cx="683" cy="185" r="13" fill="#f4d378"/>
+                  <circle cx="662" cy="207" r="21" fill="#317f82"/>
+                  <text x="662" y="210" fill="#fff8df" text-anchor="middle" font-size="9" font-family="Courier New, monospace">JA</text>
+                  <path d="M376 264H737V278H376Z" fill="#c8edd3"/>
+                  <text x="392" y="273" fill="#315f5b" font-size="6" font-family="Courier New, monospace">● CURRENTLY ONLINE</text>
+                  <text x="394" y="296" fill="#1a2e32" font-size="10" font-family="Arial, sans-serif" font-weight="700">A little about me</text>
+                  <path d="M394 304H701M394 311H658" stroke="#c7c9bd" stroke-width="2"/>
+                  <path d="M376 314H737V325H376Z" fill="#d8d9cf"/>
+                  <rect x="382" y="316" width="42" height="7" fill="#c3c6bb"/>
+                  <text x="386" y="322" fill="#354445" font-size="5" font-family="Arial, sans-serif" font-weight="700">✿ Start</text>
+                  <rect x="695" y="316" width="37" height="7" fill="#c3c6bb"/>
+                </g>
+
                 <g filter="url(#hardware-shadow)">
                   <path d="M290 528L746 526L828 553L365 562Z" fill="#85867e" opacity=".7"/>
                   <path d="M282 528L738 520L819 552L352 570Z" fill="url(#keyboard-face)" stroke="#8a8b82" stroke-width="3"/>
@@ -479,28 +462,12 @@
                   <path d="M752 564Q780 572 807 585" fill="none" stroke="#ded8c4" stroke-width="3"/>
                 </g>
 
-                <g opacity=".94">
-                  <path d="M151 497Q164 475 178 497L184 527H145Z" fill="#5e4938"/>
-                  <path d="M161 496V450M160 473L142 456M164 476L183 455" stroke="#5d4838" stroke-width="4"/>
-                  <path d="M135 456Q131 438 146 435Q155 438 160 454Q165 434 178 437Q192 444 180 462Q174 472 160 478Q147 473 135 456Z" fill="#7d986e"/>
-                  <path d="M157 448Q147 425 159 417Q172 429 164 450Z" fill="#96a781"/>
-                </g>
-
-                <g opacity=".9">
-                  <path d="M899 550L1006 547L1035 565L923 570Z" fill="#b7a58d" stroke="#685443" stroke-width="2"/>
-                  <path d="M923 570L1035 565V587L923 592Z" fill="#725641"/>
-                  <path d="M929 555L1002 553" stroke="#e5d7c3" stroke-width="3"/>
-                  <path d="M943 547V524H1004V550" fill="#d0c0a5" stroke="#75634d" stroke-width="2"/>
-                  <path d="M950 530H997V546H950Z" fill="#3b4e56"/>
-                  <path d="M954 534H971V542H954Z" fill="#a3b2a2"/>
-                  <path d="M977 534H993V542H977Z" fill="#b18c66"/>
-                </g>
-
                 <path d="M0 674Q251 658 525 663T1100 640V760H0Z" fill="#261f1b" opacity=".24"/>
                 <path d="M55 700H342M815 688H1050" stroke="#d7b17e" stroke-opacity=".14" stroke-width="2"/>
               </svg>
 
               <div class="screen-reflection" aria-hidden="true"></div>
+              <div class="monitor-screen-anchor" aria-hidden="true"></div>
               <button class="hardware-power-switch" id="power-on-button" type="button" aria-label="Press the Macintosh II power switch to start it up">
                 <span class="switch-bezel"><span class="switch-button"><span class="power-glyph" aria-hidden="true">⏻</span></span></span>
                 <span class="switch-label">POWER</span>
@@ -510,11 +477,6 @@
 
             <p class="shutdown-safe" id="shutdown-safe">It is now safe to turn off your Macintosh II.</p>
             <p class="scene-footnote" id="scene-footnote">The power switch is right beside the machine. Give it a press when you're ready.</p>
-          </div>
-
-          <div class="room-bottomline">
-            <span>MACINTOSH II <b>·</b> 1987</span>
-            <span>640K IS NOT ENOUGH MEMORY <i>✳</i></span>
           </div>
         </div>
       </section>
