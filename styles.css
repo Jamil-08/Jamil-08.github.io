@@ -1302,7 +1302,7 @@ button.game-folder-card:focus-visible {
   font-size: 9px;
 }
 
-.pong-toolbar {
+.game-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1312,21 +1312,21 @@ button.game-folder-card:focus-visible {
   font-size: 9px;
 }
 
-.pong-back-button {
+.game-back-button {
   min-height: 32px;
 }
 
-.pong-toolbar a {
+.game-toolbar a {
   color: #176f72;
   font-weight: 700;
   text-decoration: none;
 }
 
-.pong-toolbar a:hover {
+.game-toolbar a:hover {
   text-decoration: underline;
 }
 
-.pong-game-frame {
+.game-frame {
   display: block;
   width: 100%;
   height: min(64vh, 560px);

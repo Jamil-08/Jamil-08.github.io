@@ -16,8 +16,11 @@ const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
 const gamesLibrary = document.querySelector("#games-library");
-const pongGameContent = document.querySelector("#pong-game-content");
-const pongGameFrame = document.querySelector("#pong-game-frame");
+const gamePanels = [...document.querySelectorAll("[data-game-panel]")].map((panel) => ({
+  id: panel.dataset.gamePanel,
+  panel,
+  frame: panel.querySelector("iframe"),
+}));
 const windows = [...document.querySelectorAll(".window[data-window-id]")];
 const windowsById = new Map(windows.map((appWindow) => [appWindow.dataset.windowId, appWindow]));
 const closeTimers = new Map();
@@ -160,19 +163,32 @@ function openApp(windowId) {
 }
 
 function showGamesLibrary() {
-  pongGameFrame.removeAttribute("src");
-  pongGameContent.hidden = true;
+  gamePanels.forEach(({ panel, frame }) => {
+    frame.removeAttribute("src");
+    panel.hidden = true;
+  });
   gamesLibrary.hidden = false;
 }
 
-function launchPingPong() {
+function launchGame(gameId) {
+  const gameView = gamePanels.find(({ id }) => id === gameId);
+  if (!gameView || !gameView.frame) {
+    throw new Error(`Unknown game "${gameId}".`);
+  }
+
   gamesLibrary.hidden = true;
-  pongGameContent.hidden = false;
-  if (!pongGameFrame.hasAttribute("src")) {
-    pongGameFrame.addEventListener("load", () => pongGameFrame.focus(), { once: true });
-    pongGameFrame.src = pongGameFrame.dataset.src;
+  gamePanels.forEach(({ panel, frame }) => {
+    if (panel !== gameView.panel) {
+      frame.removeAttribute("src");
+      panel.hidden = true;
+    }
+  });
+  gameView.panel.hidden = false;
+  if (!gameView.frame.hasAttribute("src")) {
+    gameView.frame.addEventListener("load", () => gameView.frame.focus(), { once: true });
+    gameView.frame.src = gameView.frame.dataset.src;
   } else {
-    pongGameFrame.focus();
+    gameView.frame.focus();
   }
 }
 
@@ -305,7 +321,7 @@ document.addEventListener("pointercancel", finishWindowDrag);
 document.addEventListener("click", (event) => {
   const gameLauncher = event.target.closest("[data-launch-game]");
   if (gameLauncher) {
-    launchPingPong();
+    launchGame(gameLauncher.dataset.launchGame);
     return;
   }
 

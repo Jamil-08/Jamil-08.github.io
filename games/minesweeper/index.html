@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="minesweeper.css" />
+    <script src="minesweeper.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-heading">
+        <div>
+          <p class="eyebrow">A CLASSIC DESKTOP GAME</p>
+          <h1>Minesweeper</h1>
+        </div>
+        <p class="heading-note">Clear the field without hitting a mine.</p>
+      </header>
+
+      <section class="game-window" aria-label="Minesweeper">
+        <div class="game-options">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="expert">Expert</option>
+          </select>
+          <button class="flag-mode-button" id="flag-mode" type="button" aria-pressed="false">⚑ Flag mode: off</button>
+        </div>
+
+        <div class="status-panel">
+          <span id="status" role="status" aria-live="polite">First click is safe. Find all the mines!</span>
+          <span id="mode-status">Click to reveal · right-click to flag</span>
+        </div>
+
+        <div class="game-bezel">
+          <div class="game-hud">
+            <output class="counter" id="mine-counter" aria-label="Mines remaining">010</output>
+            <button class="face-button" id="new-game" type="button" aria-label="Start a new game">🙂</button>
+            <output class="counter" id="timer" aria-label="Elapsed time">000</output>
+          </div>
+          <div class="board-viewport" id="board-viewport">
+            <div class="minefield" id="minefield" role="grid" aria-label="Minefield"></div>
+          </div>
+        </div>
+
+        <p class="game-help">Reveal every safe square. Numbers show nearby mines. Use arrow keys to move, Enter or Space to reveal, and F to toggle a flag.</p>
+      </section>
+    </main>
+  </body>
+</html>
