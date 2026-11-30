@@ -1,4 +1,5 @@
 const siteWindow = document.querySelector("#site-window");
+const desktop = document.querySelector("#home");
 const desktopMessage = document.querySelector("#desktop-message");
 const startButton = document.querySelector(".start-button");
 const startMenu = document.querySelector("#start-menu");
@@ -25,7 +26,7 @@ const windows = [...document.querySelectorAll(".window[data-window-id]")];
 const windowsById = new Map(windows.map((appWindow) => [appWindow.dataset.windowId, appWindow]));
 const closeTimers = new Map();
 const savedWindowBounds = new WeakMap();
-let activeWindowId = "home";
+let activeWindowId = "";
 let highestWindowOrder = 6;
 let shutdownTimer;
 let bootTimer;
@@ -224,21 +225,27 @@ function minimizeWindow(appWindow) {
   updateActiveWindow();
 }
 
-function restoreDesktop() {
-  window.clearTimeout(shutdownTimer);
-  window.clearTimeout(bootTimer);
+function prepareClosedDesktop() {
+  showGamesLibrary();
   windows.forEach((appWindow) => {
     appWindow.classList.remove("is-closing", "is-minimized", "is-closed", "is-maximized", "is-opening");
-    appWindow.hidden = appWindow !== siteWindow;
+    appWindow.hidden = true;
     updateMaximizeButton(appWindow);
     updateTaskbarButton(appWindow);
   });
   clearWindowBounds(siteWindow);
   savedWindowBounds.delete(siteWindow);
-  siteWindow.classList.add("is-maximized");
-  siteWindow.scrollTop = 0;
-  window.scrollTo({ top: 0, behavior: "instant" });
   desktopMessage.hidden = true;
+  activeWindowId = "";
+  setStartMenuOpen(false);
+}
+
+function restoreDesktop() {
+  window.clearTimeout(shutdownTimer);
+  window.clearTimeout(bootTimer);
+  prepareClosedDesktop();
+  desktop.classList.remove("is-powered-off", "is-starting");
+  window.scrollTo({ top: 0, behavior: "instant" });
   shutdownScreen.hidden = true;
   shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
   shutdownScreen.style.removeProperty("--monitor-zoom");
@@ -251,7 +258,6 @@ function restoreDesktop() {
   shutdownSafe.textContent = "It is now safe to turn off your Macintosh II.";
   sceneFootnote.textContent = "The power switch is right beside the machine. Give it a press when you're ready.";
   switchHint.textContent = "PRESS TO POWER ON";
-  openApp("home");
 }
 
 document.addEventListener("pointerdown", (event) => {
@@ -414,14 +420,16 @@ function setMonitorZoomVariables() {
   shutdownScreen.style.setProperty("--monitor-y", `${offsetY}px`);
 }
 
-function returnToWebsite() {
-  showWebsiteMaximized();
+function returnToDesktop() {
+  prepareClosedDesktop();
+  desktop.classList.remove("is-powered-off");
+  desktop.classList.add("is-starting");
   setMonitorZoomVariables();
   sceneEyebrow.textContent = "YOUR DESKTOP";
-  sceneHeading.textContent = "Back to your desktop.";
-  shutdownStatus.textContent = "Following the picture on the screen...";
-  shutdownSafe.textContent = "Welcome home.";
-  sceneFootnote.textContent = "";
+  sceneHeading.textContent = "Your computer is ready.";
+  shutdownStatus.textContent = "The desktop is ready. Choose an app to open.";
+  shutdownSafe.textContent = "Your apps are waiting on the desktop.";
+  sceneFootnote.textContent = "Click a desktop icon to open an app.";
   shutdownScreen.classList.remove("is-desktop", "is-shutdown", "is-zooming-out");
   shutdownScreen.classList.add("is-zooming-in");
   bootTimer = window.setTimeout(restoreDesktop, 1300);
@@ -448,9 +456,9 @@ function startBootSequence() {
     sceneHeading.textContent = "Welcome back, Macintosh.";
     shutdownStatus.textContent = "The Macintosh II desktop is ready.";
     shutdownSafe.textContent = "Welcome to the Macintosh II desktop.";
-    sceneFootnote.textContent = "Desktop ready. Returning to your own desktop in a moment...";
+    sceneFootnote.textContent = "The desktop will be ready in a moment...";
     switchHint.textContent = "SYSTEM READY";
-    bootTimer = window.setTimeout(returnToWebsite, 1000);
+    bootTimer = window.setTimeout(returnToDesktop, 1000);
   }, 2300);
 }
 

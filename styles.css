@@ -57,6 +57,14 @@ a:focus-visible {
     linear-gradient(135deg, #21898a 0%, #126c72 48%, #155b67 100%);
 }
 
+.desktop.is-powered-off > :not(#shutdown-screen) {
+  display: none !important;
+}
+
+.desktop.is-starting > :not(#shutdown-screen) {
+  pointer-events: none;
+}
+
 .desktop::before,
 .desktop::after {
   position: absolute;
@@ -141,6 +149,10 @@ a:focus-visible {
 
 .icon-games {
   color: #a9e3be;
+}
+
+.icon-home {
+  color: #f4d378;
 }
 
 .icon-definitions {
@@ -1583,7 +1595,7 @@ button.game-folder-card:focus-visible {
   opacity: 0;
 }
 
-.shutdown-screen.is-zooming-in .mac-screen-site {
+.shutdown-screen.is-zooming-in .mac-screen-home-desktop {
   opacity: 1;
 }
 
@@ -1687,6 +1699,11 @@ button.game-folder-card:focus-visible {
 
 .shutdown-screen.is-booting .hardware-power-switch,
 .shutdown-screen.is-desktop .hardware-power-switch {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shutdown-screen.is-zooming-in .hardware-power-switch {
   opacity: 0;
   pointer-events: none;
 }

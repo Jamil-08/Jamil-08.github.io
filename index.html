@@ -10,7 +10,7 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="desktop" id="home">
+    <main class="desktop is-powered-off" id="home">
       <svg class="icon-definitions" aria-hidden="true" focusable="false">
         <symbol id="game-controller-symbol" viewBox="0 0 48 32">
           <path d="M11 5h26c5 0 8 3 9 9l2 9c1 5-5 8-8 4l-5-5H13l-5 5c-3 4-9 1-8-4l2-9c1-6 4-9 9-9Z" fill="#348a88" stroke="#183d46" stroke-width="2"/>
@@ -23,6 +23,10 @@
         <button class="desktop-icon" type="button" data-open-app="computer" aria-label="Open My Computer">
           <span class="icon-art icon-computer" aria-hidden="true">▣</span>
           <span>My computer</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-app="home" aria-label="Open Jamil's personal website">
+          <span class="icon-art icon-home" aria-hidden="true">✿</span>
+          <span>JAMIL.EXE</span>
         </button>
         <button class="desktop-icon" type="button" data-open-app="about" aria-label="Open About me">
           <span class="icon-art icon-folder" aria-hidden="true">▰</span>
@@ -41,7 +45,7 @@
       <div class="desktop-sticker sticker-top" aria-hidden="true">✳<br>98</div>
       <div class="desktop-sticker sticker-bottom" aria-hidden="true">GOOD<br>VIBES<br>ONLY</div>
 
-      <section class="window" id="site-window" data-window-id="home" aria-label="Jamil's personal website">
+      <section class="window" id="site-window" data-window-id="home" aria-label="Jamil's personal website" hidden>
         <header class="titlebar">
           <div class="window-title">
             <span class="titlebar-mark" aria-hidden="true">✿</span>
@@ -326,7 +330,7 @@
         </button>
         <div class="taskbar-divider" aria-hidden="true"></div>
         <div class="taskbar-apps" aria-label="Open applications">
-          <button class="taskbar-app is-active" type="button" data-taskbar-app="home" aria-pressed="true">
+          <button class="taskbar-app" type="button" data-taskbar-app="home" aria-pressed="false">
             <span aria-hidden="true">✿</span> JAMIL.EXE
           </button>
         </button>
@@ -362,7 +366,7 @@
         </div>
       </section>
 
-      <section class="shutdown-screen" id="shutdown-screen" aria-label="Macintosh II shutdown scene" hidden>
+      <section class="shutdown-screen" id="shutdown-screen" aria-label="Macintosh II power and boot scene">
         <div class="shutdown-room" id="shutdown-room">
           <div class="shutdown-screen-content">
             <p class="scene-eyebrow" id="scene-eyebrow">POWERING DOWN</p>
@@ -540,6 +544,33 @@
                   <rect x="382" y="316" width="42" height="7" fill="#c3c6bb"/>
                   <text x="386" y="322" fill="#354445" font-size="5" font-family="Arial, sans-serif" font-weight="700">✿ Start</text>
                   <rect x="695" y="316" width="37" height="7" fill="#c3c6bb"/>
+                </g>
+
+                <g class="mac-screen mac-screen-home-desktop" aria-hidden="true">
+                  <rect x="376" y="112" width="361" height="213" fill="#16787b"/>
+                  <path d="M376 230Q442 208 493 226T604 223T737 206V311H376Z" fill="#1b8588"/>
+                  <path d="M376 286Q455 268 522 285T651 276T737 264V311H376Z" fill="#176c71"/>
+                  <g fill="#e1e4da" stroke="#424c49" stroke-width="1">
+                    <rect x="691" y="136" width="20" height="16"/>
+                    <rect x="691" y="170" width="20" height="16"/>
+                    <rect x="691" y="204" width="20" height="16"/>
+                    <rect x="691" y="238" width="20" height="16"/>
+                    <rect x="691" y="272" width="20" height="16"/>
+                  </g>
+                  <g fill="#777e76">
+                    <path d="M695 140h12v8h-12zM695 174h12v8h-12zM695 208h12v8h-12zM695 242h12v8h-12zM695 276h12v8h-12z"/>
+                  </g>
+                  <g fill="#fffdf2" font-size="5" font-family="Geneva, Arial, sans-serif" text-anchor="middle">
+                    <text x="701" y="160">Computer</text>
+                    <text x="701" y="194">About me</text>
+                    <text x="701" y="228">Projects</text>
+                    <text x="701" y="262">Games</text>
+                    <text x="701" y="296">JAMIL.EXE</text>
+                  </g>
+                  <path d="M376 310H737V325H376Z" fill="#c7c8bd" stroke="#777b74"/>
+                  <rect x="382" y="313" width="48" height="9" fill="#e6e5dc" stroke="#73766f"/>
+                  <text x="387" y="320" fill="#354445" font-size="6" font-family="Arial, sans-serif" font-weight="700">✿ Start</text>
+                  <rect x="692" y="313" width="40" height="9" fill="#c3c6bb" stroke="#92958c"/>
                 </g>
 
                 <g filter="url(#hardware-shadow)">
