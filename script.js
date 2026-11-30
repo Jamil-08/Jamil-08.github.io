@@ -10,12 +10,16 @@ const shutdownScreen = document.querySelector("#shutdown-screen");
 const monitorScreen = document.querySelector(".monitor-screen-anchor");
 const shutdownStatus = document.querySelector("#shutdown-status");
 const shutdownSafe = document.querySelector("#shutdown-safe");
+const virusSimulation = document.querySelector("#virus-simulation");
+const virusPopupStage = document.querySelector("#virus-popups");
+const virusCrashCard = document.querySelector("#virus-crash-card");
 const powerOnButton = document.querySelector("#power-on-button");
 const sceneHeading = document.querySelector(".scene-heading");
 const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
+const crashResetButton = document.querySelector("#crash-reset-button");
 const wallpaperButtons = [...document.querySelectorAll("[data-wallpaper]")];
 const wallpaperStatus = document.querySelector("#wallpaper-status");
 const wallpaperStorageKey = "jamil-desktop-wallpaper";
@@ -33,6 +37,8 @@ let activeWindowId = "";
 let highestWindowOrder = 6;
 let shutdownTimer;
 let bootTimer;
+let virusPopupTimer;
+let virusSimulationActive = false;
 let draggedWindow;
 
 function isVisible(appWindow) {
@@ -250,7 +256,8 @@ function restoreDesktop() {
   desktop.classList.remove("is-powered-off", "is-starting");
   window.scrollTo({ top: 0, behavior: "instant" });
   shutdownScreen.hidden = true;
-  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out", "is-virus-crash");
+  crashResetButton.hidden = true;
   shutdownScreen.style.removeProperty("--monitor-zoom");
   shutdownScreen.style.removeProperty("--monitor-x");
   shutdownScreen.style.removeProperty("--monitor-y");
@@ -328,6 +335,12 @@ document.addEventListener("pointerup", finishWindowDrag);
 document.addEventListener("pointercancel", finishWindowDrag);
 
 document.addEventListener("click", (event) => {
+  const virusLauncher = event.target.closest("[data-trigger-virus]");
+  if (virusLauncher) {
+    startVirusSimulation();
+    return;
+  }
+
   const wallpaperButton = event.target.closest("[data-wallpaper]");
   if (wallpaperButton) {
     applyWallpaper(wallpaperButton.dataset.wallpaper);
@@ -429,6 +442,166 @@ function setMonitorZoomVariables() {
   shutdownScreen.style.setProperty("--monitor-y", `${offsetY}px`);
 }
 
+function createVirusPopup() {
+  const popupAds = [
+    {
+      title: "FLOPPY MART · WEEKEND DEAL",
+      badge: "2 FOR 1",
+      icon: "★",
+      message: "Back up your memories the old-fashioned way. Neon colors included!",
+      action: "SHOP FLOPPIES",
+    },
+    {
+      title: "DREAM SODA · NEW FLAVOR",
+      badge: "TOTALLY FIZZY",
+      icon: "✦",
+      message: "A refreshing taste sensation, brought to you by questionable pixels.",
+      action: "TASTE THE HYPE",
+    },
+    {
+      title: "PIXEL PALACE · GRAND OPENING",
+      badge: "ARCADE FUN",
+      icon: "8",
+      message: "Spend all weekend chasing high scores. Tokens sold separately!",
+      action: "PLAY A ROUND",
+    },
+    {
+      title: "DIAL-UP DELUXE",
+      badge: "LIGHTNING-ish FAST",
+      icon: "☎",
+      message: "Surf the information superhighway at a nostalgic 56K!",
+      action: "CONNECT NOW",
+    },
+    {
+      title: "PET ROCK EMPORIUM",
+      badge: "LOW MAINTENANCE",
+      icon: "◆",
+      message: "Meet your new best friend. No batteries, updates, or feeding required.",
+      action: "MEET THE ROCK",
+    },
+    {
+      title: "SUPER SAVINGS WAREHOUSE",
+      badge: "ONE DAY ONLY",
+      icon: "$",
+      message: "Unbelievable bargains on entirely imaginary products!",
+      action: "SEE THE DEALS",
+    },
+  ];
+  const themes = ["rose", "lemon", "aqua", "lilac", "mint", "orange"];
+  const ad = popupAds[Math.floor(Math.random() * popupAds.length)];
+  const popup = document.createElement("article");
+  popup.className = "virus-popup";
+  popup.dataset.theme = themes[Math.floor(Math.random() * themes.length)];
+  popup.setAttribute("role", "group");
+
+  const titlebar = document.createElement("header");
+  titlebar.className = "virus-popup-titlebar";
+  const title = document.createElement("span");
+  title.textContent = ad.title;
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "Close fake pop-up");
+  closeButton.textContent = "×";
+  closeButton.addEventListener("click", () => popup.remove());
+  titlebar.append(title, closeButton);
+
+  const body = document.createElement("div");
+  body.className = "virus-popup-body";
+  const icon = document.createElement("span");
+  icon.className = "virus-popup-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = ad.icon;
+  const copy = document.createElement("div");
+  copy.className = "virus-popup-copy";
+  const badge = document.createElement("strong");
+  badge.textContent = ad.badge;
+  const message = document.createElement("p");
+  message.textContent = ad.message;
+  copy.append(badge, message);
+  body.append(icon, copy);
+
+  const footer = document.createElement("div");
+  footer.className = "virus-popup-footer";
+  const adButton = document.createElement("button");
+  adButton.type = "button";
+  adButton.textContent = ad.action;
+  adButton.addEventListener("click", () => popup.remove());
+  footer.append(adButton);
+
+  popup.append(titlebar, body, footer);
+  virusPopupStage.append(popup);
+
+  const maxLeft = Math.max(0, virusPopupStage.clientWidth - popup.offsetWidth);
+  const maxTop = Math.max(0, virusPopupStage.clientHeight - popup.offsetHeight);
+  popup.style.left = `${Math.floor(Math.random() * (maxLeft + 1))}px`;
+  popup.style.top = `${Math.floor(Math.random() * (maxTop + 1))}px`;
+}
+
+function stopVirusSimulation() {
+  window.clearTimeout(virusPopupTimer);
+  virusPopupTimer = undefined;
+  virusSimulationActive = false;
+  virusSimulation.hidden = true;
+  virusSimulation.classList.remove("is-crashed");
+  virusCrashCard.hidden = true;
+  shutdownScreen.classList.remove("is-virus-crash");
+  crashResetButton.hidden = true;
+  virusPopupStage.replaceChildren();
+
+  const gamesApp = windowsById.get("games");
+  if (gamesApp && isVisible(gamesApp)) focusWindow(gamesApp);
+}
+
+function finishVirusShutdown() {
+  virusPopupTimer = undefined;
+  virusSimulationActive = false;
+  virusSimulation.hidden = true;
+  virusSimulation.classList.remove("is-crashed");
+  virusCrashCard.hidden = true;
+  virusPopupStage.replaceChildren();
+  shutdownConfirm.hidden = true;
+  prepareClosedDesktop();
+  desktop.classList.add("is-powered-off");
+  shutdownScreen.hidden = false;
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
+  shutdownScreen.classList.add("is-shutdown", "is-virus-crash");
+  crashResetButton.hidden = false;
+  sceneEyebrow.textContent = "SIMULATION COMPLETE";
+  sceneHeading.textContent = "The system crashed.";
+  shutdownStatus.textContent = "The pop-up ads overwhelmed the simulated desktop. No files or settings were changed.";
+  shutdownSafe.textContent = "Press RESET or the Macintosh II power switch to boot again.";
+  sceneFootnote.textContent = "The real computer and browser remain safe.";
+  switchHint.textContent = "PRESS TO POWER ON";
+  powerOnButton.disabled = false;
+}
+
+function startVirusSimulation() {
+  if (virusSimulationActive) return;
+
+  virusSimulationActive = true;
+  setStartMenuOpen(false);
+  virusPopupStage.replaceChildren();
+  virusCrashCard.hidden = true;
+  virusSimulation.classList.remove("is-crashed");
+  virusSimulation.hidden = false;
+
+  let popupCount = 0;
+  const spawnNextPopup = () => {
+    if (!virusSimulationActive) return;
+    if (popupCount === 14) {
+      virusSimulation.classList.add("is-crashed");
+      virusCrashCard.hidden = false;
+      virusPopupTimer = window.setTimeout(finishVirusShutdown, 1300);
+      return;
+    }
+
+    createVirusPopup();
+    popupCount += 1;
+    virusPopupTimer = window.setTimeout(spawnNextPopup, 330);
+  };
+  spawnNextPopup();
+}
+
 function returnToDesktop() {
   prepareClosedDesktop();
   desktop.classList.remove("is-powered-off");
@@ -447,8 +620,9 @@ function returnToDesktop() {
 function startBootSequence() {
   window.clearTimeout(shutdownTimer);
   window.clearTimeout(bootTimer);
+  crashResetButton.hidden = true;
   powerOnButton.disabled = true;
-  shutdownScreen.classList.remove("is-zooming-in", "is-zooming-out", "is-shutdown");
+  shutdownScreen.classList.remove("is-zooming-in", "is-zooming-out", "is-shutdown", "is-virus-crash");
   shutdownScreen.classList.add("is-booting");
   sceneEyebrow.textContent = "STARTING UP";
   sceneHeading.textContent = "The little Macintosh is waking up.";
@@ -507,9 +681,15 @@ document.querySelector("#confirm-shutdown").addEventListener("click", () => {
 });
 
 powerOnButton.addEventListener("click", startBootSequence);
+crashResetButton.addEventListener("click", startBootSequence);
+document.querySelector("[data-cancel-virus]").addEventListener("click", stopVirusSimulation);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (virusSimulationActive) {
+      stopVirusSimulation();
+      return;
+    }
     setStartMenuOpen(false);
     if (!shutdownConfirm.hidden) cancelShutdown();
   }

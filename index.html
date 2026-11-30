@@ -312,7 +312,7 @@
             <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close Games">×</button>
           </div>
         </header>
-        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 game folders</span></div>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">4 game folders</span></div>
         <div class="app-content games-content" id="games-library">
           <p class="eyebrow">YOUR GAME COLLECTION</p>
           <h2>Games</h2>
@@ -338,8 +338,20 @@
               <h3>Minesweeper</h3>
               <small>Play game</small>
             </button>
+            <button class="game-folder-card gta-folder-card" type="button" data-trigger-virus aria-label="Open the GTA 6 simulated pop-up folder">
+              <span class="game-folder-icon gta-folder-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48">
+                  <path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#663a36"/>
+                  <path d="M4 19h56l-4 22H8Z" fill="#bb6d57"/>
+                  <rect x="17" y="20" width="30" height="16" fill="#273c4d" stroke="#e4c47c" stroke-width="2"/>
+                  <text x="32" y="32" fill="#f3dfaa" font-family="Georgia,serif" font-size="12" font-weight="700" text-anchor="middle">VI</text>
+                </svg>
+              </span>
+              <h3>GTA 6</h3>
+              <small>Pop-up overload</small>
+            </button>
           </div>
-          <p class="app-status">3 game folders · Pick a game to play</p>
+          <p class="app-status">4 game folders · Pick a game to play</p>
         </div>
         <div class="app-content game-panel" id="pacman-game-content" data-game-panel="pacman" hidden>
           <div class="game-toolbar">
@@ -432,6 +444,21 @@
             <button type="button" class="pixel-button" id="confirm-shutdown">OK</button>
             <button type="button" class="pixel-button cancel-button" id="cancel-shutdown-button">Cancel</button>
           </div>
+        </div>
+      </section>
+
+      <section class="virus-simulation" id="virus-simulation" aria-label="Simulated GTA 6 pop-up prank" hidden>
+        <div class="virus-simulation-banner">
+          <strong>GTA 6 · POP-UP OVERLOAD</strong>
+          <span>VISUAL PRANK ONLY — no files or system settings are touched</span>
+          <button type="button" data-cancel-virus>Stop</button>
+        </div>
+        <div class="virus-popups" id="virus-popups"></div>
+        <div class="virus-crash-card" id="virus-crash-card" role="status" hidden>
+          <p>WINDOWS 98 · SIMULATED SYSTEM ERROR</p>
+          <h2>Too many pop-ups!</h2>
+          <p>The desktop ran out of room for advertisements. Nothing was changed.</p>
+          <p>Shutting down the simulation...</p>
         </div>
       </section>
 
@@ -669,6 +696,7 @@
               <span class="switch-hint" id="switch-hint">PRESS TO POWER ON</span>
             </div>
 
+            <button class="crash-reset-button" id="crash-reset-button" type="button" hidden>RESET</button>
             <p class="shutdown-safe" id="shutdown-safe">It is now safe to turn off your Macintosh II.</p>
             <p class="scene-footnote" id="scene-footnote">The power switch is right beside the machine. Give it a press when you're ready.</p>
           </div>
