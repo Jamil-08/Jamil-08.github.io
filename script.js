@@ -158,7 +158,7 @@ function restoreDesktop() {
   window.scrollTo({ top: 0, behavior: "instant" });
   desktopMessage.hidden = true;
   shutdownScreen.hidden = true;
-  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-zooming-in");
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
   shutdownScreen.style.removeProperty("--monitor-zoom");
   shutdownScreen.style.removeProperty("--monitor-x");
   shutdownScreen.style.removeProperty("--monitor-y");
@@ -226,7 +226,7 @@ function cancelShutdown() {
 document.querySelector("#cancel-shutdown").addEventListener("click", cancelShutdown);
 document.querySelector("#cancel-shutdown-button").addEventListener("click", cancelShutdown);
 
-function returnToWebsite() {
+function showWebsiteMaximized() {
   windows.forEach((appWindow) => {
     if (appWindow === siteWindow) {
       appWindow.hidden = false;
@@ -243,7 +243,9 @@ function returnToWebsite() {
   desktopMessage.hidden = true;
   window.scrollTo({ top: 0, behavior: "instant" });
   focusWindow(siteWindow);
+}
 
+function setMonitorZoomVariables() {
   const screenBounds = monitorScreen.getBoundingClientRect();
   const zoom = Math.max(window.innerWidth / screenBounds.width, window.innerHeight / screenBounds.height);
   const offsetX = (window.innerWidth - screenBounds.width * zoom) / 2 - screenBounds.left * zoom;
@@ -251,12 +253,17 @@ function returnToWebsite() {
   shutdownScreen.style.setProperty("--monitor-zoom", zoom.toString());
   shutdownScreen.style.setProperty("--monitor-x", `${offsetX}px`);
   shutdownScreen.style.setProperty("--monitor-y", `${offsetY}px`);
+}
+
+function returnToWebsite() {
+  showWebsiteMaximized();
+  setMonitorZoomVariables();
   sceneEyebrow.textContent = "YOUR DESKTOP";
   sceneHeading.textContent = "Back to your desktop.";
   shutdownStatus.textContent = "Following the picture on the screen...";
   shutdownSafe.textContent = "Welcome home.";
   sceneFootnote.textContent = "";
-  shutdownScreen.classList.remove("is-desktop");
+  shutdownScreen.classList.remove("is-desktop", "is-shutdown", "is-zooming-out");
   shutdownScreen.classList.add("is-zooming-in");
   bootTimer = window.setTimeout(restoreDesktop, 1300);
 }
@@ -265,7 +272,7 @@ function startBootSequence() {
   window.clearTimeout(shutdownTimer);
   window.clearTimeout(bootTimer);
   powerOnButton.disabled = true;
-  shutdownScreen.classList.remove("is-zooming-in");
+  shutdownScreen.classList.remove("is-zooming-in", "is-zooming-out", "is-shutdown");
   shutdownScreen.classList.add("is-booting");
   sceneEyebrow.textContent = "STARTING UP";
   sceneHeading.textContent = "The little Macintosh is waking up.";
@@ -291,28 +298,36 @@ function startBootSequence() {
 document.querySelector("#confirm-shutdown").addEventListener("click", () => {
   const isRestart = document.querySelector('input[name="shutdown-choice"]:checked').value === "restart";
   shutdownConfirm.hidden = true;
-  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-zooming-in");
-  powerOnButton.disabled = false;
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
+  powerOnButton.disabled = true;
   sceneEyebrow.textContent = isRestart ? "RESTARTING" : "POWERING DOWN";
   sceneHeading.textContent = isRestart ? "One moment, Macintosh." : "Good night, Macintosh.";
   shutdownStatus.textContent = isRestart
     ? "Restart requested. Your Macintosh II is powering down."
-    : "The room is quiet. Your Macintosh II is ready for its next boot.";
-  shutdownSafe.textContent = isRestart
-    ? "Restarting Macintosh II..."
-    : "It is now safe to turn off your Macintosh II.";
+    : "Your Macintosh II is shutting down.";
+  shutdownSafe.textContent = isRestart ? "Restarting Macintosh II..." : "It is now safe to turn off your Macintosh II.";
   sceneFootnote.textContent = isRestart
     ? "The startup sequence will begin in a moment..."
-    : "The power switch is right beside the machine. Give it a press when you're ready.";
-  switchHint.textContent = isRestart ? "RESTARTING" : "PRESS TO POWER ON";
+    : "Press the power switch when you're ready to start it again.";
+  switchHint.textContent = "SHUTTING DOWN";
   shutdownScreen.hidden = false;
   shutdownSafe.hidden = false;
+  showWebsiteMaximized();
+  setMonitorZoomVariables();
+  shutdownScreen.classList.add("is-zooming-out");
 
-  if (isRestart) {
-    shutdownTimer = window.setTimeout(startBootSequence, 1000);
-  } else {
-    powerOnButton.focus();
-  }
+  const transitionDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1300;
+  shutdownTimer = window.setTimeout(() => {
+    shutdownScreen.classList.remove("is-zooming-out");
+    shutdownScreen.classList.add("is-shutdown");
+    powerOnButton.disabled = false;
+    switchHint.textContent = isRestart ? "RESTARTING" : "PRESS TO POWER ON";
+    shutdownStatus.textContent = isRestart
+      ? "Restart requested. Your Macintosh II is powering down."
+      : "The room is quiet. Your Macintosh II is ready for its next boot.";
+
+    if (isRestart) shutdownTimer = window.setTimeout(startBootSequence, 900);
+  }, transitionDuration);
 });
 
 powerOnButton.addEventListener("click", startBootSequence);

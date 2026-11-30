@@ -1357,31 +1357,37 @@ h2 {
   overflow: hidden;
   color: #e9e3d5;
   background: #242a2c;
-  animation: shutdown-zoom-out .95s cubic-bezier(.18, .72, .24, 1) both;
-  transform-origin: center;
+  pointer-events: none;
 }
 
 .shutdown-room {
-  position: relative;
-  display: flex;
-  min-height: 100vh;
-  min-height: 100dvh;
-  flex-direction: column;
-  justify-content: center;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  padding: 22px clamp(18px, 5vw, 70px) 18px;
   background: #242a2c;
 }
 
 .shutdown-screen-content {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: grid;
-  justify-items: center;
-  width: min(1050px, 100%);
-  margin: 5px auto;
-  text-align: center;
-  animation: scene-copy-in .9s .12s both;
+  pointer-events: none;
+}
+
+.scene-eyebrow,
+.scene-heading,
+.shutdown-status,
+.shutdown-safe,
+.scene-footnote {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .scene-eyebrow {
@@ -1411,12 +1417,15 @@ h2 {
 }
 
 .macintosh-stage {
-  position: relative;
-  width: min(920px, 94vw);
-  margin: 0 auto;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100vw, 144.7368vh);
+  height: max(100vh, 68.9655vw);
+  width: max(100vw, 144.7368dvh);
+  height: max(100dvh, 68.9655vw);
   aspect-ratio: 1100 / 760;
-  filter: drop-shadow(0 26px 42px rgba(0, 0, 0, .28));
-  animation: computer-settle .85s .16s cubic-bezier(.18, .7, .2, 1) both;
+  transform: translateX(-50%);
 }
 
 .macintosh-illustration {
@@ -1472,6 +1481,14 @@ h2 {
   opacity: 1;
 }
 
+.shutdown-screen.is-zooming-out .mac-screen-shutdown {
+  opacity: 0;
+}
+
+.shutdown-screen.is-zooming-out .mac-screen-site {
+  opacity: 1;
+}
+
 .boot-progress {
   transform: scaleX(0);
   transform-origin: left center;
@@ -1494,6 +1511,7 @@ h2 {
   color: #ddd4c1;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   transform: rotate(2deg);
   transition: filter .2s ease, opacity .28s ease, transform .15s ease;
 }
@@ -1588,6 +1606,13 @@ h2 {
   pointer-events: none;
 }
 
+.shutdown-screen.is-zooming-out {
+  transform-origin: top left;
+  animation: monitor-zoom-out-to-scene 1.2s cubic-bezier(.18, .64, .28, 1) both;
+  will-change: transform;
+  pointer-events: none;
+}
+
 @keyframes app-open {
   from { opacity: 0; transform: translateY(14px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1612,11 +1637,6 @@ h2 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes shutdown-zoom-out {
-  from { opacity: 0; transform: scale(1.14); filter: blur(4px); }
-  to { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
 @keyframes monitor-zoom-into-site {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
   72% { opacity: 1; }
@@ -1626,14 +1646,13 @@ h2 {
   }
 }
 
-@keyframes scene-copy-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes computer-settle {
-  from { opacity: .65; transform: translateY(9px) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes monitor-zoom-out-to-scene {
+  from {
+    transform: translate(var(--monitor-x), var(--monitor-y)) scale(var(--monitor-zoom));
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+  }
 }
 
 @keyframes mac-boot-progress {
@@ -1641,17 +1660,12 @@ h2 {
 }
 
 @media (max-width: 760px) {
-  .shutdown-room {
-    padding: 14px 14px 12px;
-  }
-
-  .shutdown-screen-content {
-    width: 100%;
-    margin: 8px auto;
-  }
-
   .macintosh-stage {
-    width: min(920px, 94vw, 100%);
+    top: 50%;
+    left: calc(50% - 38px);
+    width: 183.33vw;
+    height: 126.67vw;
+    transform: translate(-50%, -50%);
   }
 
   .scene-footnote {
@@ -1749,6 +1763,7 @@ h2 {
   }
 
   .switch-hint {
+    left: 72%;
     font-size: 5px;
   }
 
@@ -1872,34 +1887,6 @@ h2 {
   .taskbar-app {
     min-width: 0;
     flex: 1;
-  }
-}
-
-@media (max-height: 760px) {
-  .shutdown-room {
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  .shutdown-screen-content {
-    margin-top: 3px;
-    margin-bottom: 3px;
-  }
-
-  .macintosh-stage {
-    width: min(920px, 94vw, 78vh);
-  }
-
-  .scene-eyebrow {
-    margin-bottom: 2px;
-  }
-
-  .scene-heading {
-    font-size: clamp(18px, 2.8vw, 26px);
-  }
-
-  .scene-footnote {
-    margin-top: 4px;
   }
 }
 
