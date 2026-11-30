@@ -1695,6 +1695,30 @@ h2 {
 }
 
 @media (max-width: 760px) {
+  .shutdown-room {
+    padding: 14px 14px 12px;
+  }
+
+  .room-topline,
+  .room-bottomline {
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+
+  .shutdown-screen-content {
+    width: 100%;
+    margin: 8px auto;
+  }
+
+  .macintosh-stage {
+    width: min(920px, 94vw, 100%);
+  }
+
+  .scene-footnote {
+    max-width: 290px;
+    font-size: 9px;
+  }
+
   .desktop {
     padding: 28px 14px 74px;
   }
@@ -1772,6 +1796,30 @@ h2 {
 }
 
 @media (max-width: 540px) {
+  .room-topline > span:last-child {
+    font-size: 7px;
+  }
+
+  .shutdown-status {
+    max-width: 340px;
+    padding: 0 8px;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
+  .shutdown-safe {
+    max-width: 330px;
+    font-size: 8px;
+  }
+
+  .switch-hint {
+    font-size: 5px;
+  }
+
+  .room-bottomline span:last-child {
+    display: none;
+  }
+
   .desktop {
     padding-right: 8px;
     padding-left: 8px;
@@ -1892,6 +1940,34 @@ h2 {
   .taskbar-app {
     min-width: 0;
     flex: 1;
+  }
+}
+
+@media (max-height: 760px) {
+  .shutdown-room {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .shutdown-screen-content {
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+
+  .macintosh-stage {
+    width: min(920px, 94vw, 78vh);
+  }
+
+  .scene-eyebrow {
+    margin-bottom: 2px;
+  }
+
+  .scene-heading {
+    font-size: clamp(18px, 2.8vw, 26px);
+  }
+
+  .scene-footnote {
+    margin-top: 4px;
   }
 }
 

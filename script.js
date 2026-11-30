@@ -9,6 +9,7 @@ const shutdownStatus = document.querySelector("#shutdown-status");
 const shutdownSafe = document.querySelector("#shutdown-safe");
 const powerOnButton = document.querySelector("#power-on-button");
 const sceneHeading = document.querySelector(".scene-heading");
+const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
@@ -155,6 +156,7 @@ function restoreDesktop() {
   shutdownScreen.hidden = true;
   shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
   powerOnButton.disabled = false;
+  sceneEyebrow.textContent = "POWERING DOWN";
   sceneHeading.textContent = "Good night, Macintosh.";
   shutdownStatus.textContent = "The room is quiet. Your Macintosh II is ready for its next boot.";
   shutdownSafe.textContent = "It is now safe to turn off your Macintosh II.";
@@ -228,7 +230,8 @@ function startBootSequence() {
   powerOnButton.disabled = true;
   shutdownScreen.classList.remove("is-returning");
   shutdownScreen.classList.add("is-booting");
-  sceneHeading.textContent = "A familiar little startup chime.";
+  sceneEyebrow.textContent = "STARTING UP";
+  sceneHeading.textContent = "The little Macintosh is waking up.";
   shutdownStatus.textContent = "The CRT flickers on. Reading the system disk...";
   shutdownSafe.textContent = "Starting up Macintosh II...";
   sceneFootnote.textContent = "The hard disk is starting up. Just a moment...";
@@ -238,6 +241,7 @@ function startBootSequence() {
     if (shutdownScreen.hidden) return;
     shutdownScreen.classList.remove("is-booting");
     shutdownScreen.classList.add("is-desktop");
+    sceneEyebrow.textContent = "SYSTEM READY";
     sceneHeading.textContent = "Welcome back, Macintosh.";
     shutdownStatus.textContent = "The Macintosh II desktop is ready.";
     shutdownSafe.textContent = "Welcome to the Macintosh II desktop.";
@@ -252,6 +256,7 @@ document.querySelector("#confirm-shutdown").addEventListener("click", () => {
   shutdownConfirm.hidden = true;
   shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
   powerOnButton.disabled = false;
+  sceneEyebrow.textContent = isRestart ? "RESTARTING" : "POWERING DOWN";
   sceneHeading.textContent = isRestart ? "One moment, Macintosh." : "Good night, Macintosh.";
   shutdownStatus.textContent = isRestart
     ? "Restart requested. Your Macintosh II is powering down."
