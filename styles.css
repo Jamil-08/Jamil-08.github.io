@@ -143,6 +143,30 @@ a:focus-visible {
   color: #a9e3be;
 }
 
+.icon-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.game-controller-icon {
+  display: block;
+  width: 40px;
+  height: 27px;
+}
+
+.titlebar-mark .game-controller-icon {
+  width: 21px;
+  height: 15px;
+}
+
+.computer-item-icon .game-controller-icon {
+  width: 29px;
+  height: 20px;
+  margin: 0 auto;
+}
+
 .icon-notes {
   color: #f5eede;
 }
@@ -937,8 +961,6 @@ h2 {
 }
 
 .start-button {
-  position: relative;
-  top: -5px;
   min-width: 75px;
   font-size: 12px;
 }
@@ -1099,6 +1121,11 @@ h2 {
   color: #33797a;
   font-size: 20px;
   text-align: center;
+}
+
+.start-menu-items .game-controller-icon {
+  width: 23px;
+  height: 16px;
 }
 
 .start-menu-items button:hover span {
@@ -1263,29 +1290,47 @@ h2 {
   text-align: center;
 }
 
-.games-empty-state {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 96px;
-  padding: 16px;
-  border: 1px dashed #b9c9bd;
-  background: rgba(255, 255, 255, .4);
+.game-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.games-empty-state .icon-art {
-  flex: 0 0 auto;
-  font-size: 28px;
+.game-folder-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 125px;
+  padding: 11px 6px;
+  border: 1px solid #c5cabe;
+  background: rgba(255, 255, 255, .42);
+  text-align: center;
 }
 
-.games-empty-state strong {
-  font-size: 12px;
+.game-folder-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 0 rgba(26, 46, 50, .15));
 }
 
-.games-empty-state p {
-  margin: 5px 0 0;
+.game-folder-icon svg {
+  display: block;
+  width: 64px;
+  height: 48px;
+}
+
+.game-folder-card h3 {
+  margin: 0;
+  font-size: 11px;
+}
+
+.game-folder-card small {
   color: #657571;
-  font-size: 10px;
+  font-size: 9px;
 }
 
 .app-project-list {
@@ -1561,7 +1606,7 @@ h2 {
 .hardware-power-switch {
   position: absolute;
   z-index: 4;
-  top: 64%;
+  top: 60%;
   left: 75.5%;
   display: grid;
   justify-items: center;
@@ -1630,7 +1675,7 @@ h2 {
 
 .switch-hint {
   position: absolute;
-  top: 72%;
+  top: 68%;
   left: 77.5%;
   color: rgba(226, 209, 176, .8);
   font-family: "DM Mono", monospace;

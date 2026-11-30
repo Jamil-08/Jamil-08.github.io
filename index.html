@@ -11,6 +11,14 @@
   </head>
   <body>
     <main class="desktop" id="home">
+      <svg class="icon-definitions" aria-hidden="true" focusable="false">
+        <symbol id="game-controller-symbol" viewBox="0 0 48 32">
+          <path d="M11 5h26c5 0 8 3 9 9l2 9c1 5-5 8-8 4l-5-5H13l-5 5c-3 4-9 1-8-4l2-9c1-6 4-9 9-9Z" fill="#348a88" stroke="#183d46" stroke-width="2"/>
+          <path d="M13 11v10m-5-5h10" stroke="#f4e3a7" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="34" cy="12" r="2.4" fill="#f4d378"/>
+          <circle cx="39" cy="17" r="2.4" fill="#f4d378"/>
+        </symbol>
+      </svg>
       <div class="desktop-icons" aria-label="Desktop shortcuts">
         <button class="desktop-icon" type="button" data-open-app="computer" aria-label="Open My Computer">
           <span class="icon-art icon-computer" aria-hidden="true">▣</span>
@@ -25,7 +33,7 @@
           <span>My projects</span>
         </button>
         <button class="desktop-icon" type="button" data-open-app="games" aria-label="Open Games">
-          <span class="icon-art icon-games" aria-hidden="true">▰</span>
+          <span class="icon-art icon-games" aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span>
           <span>Games</span>
         </button>
       </div>
@@ -174,7 +182,7 @@
           <div class="computer-shortcuts">
             <button type="button" data-open-app="about"><span class="computer-item-icon icon-folder" aria-hidden="true">▰</span><strong>About me</strong><small>Background & interests</small></button>
             <button type="button" data-open-app="projects"><span class="computer-item-icon icon-notes" aria-hidden="true">▤</span><strong>My projects</strong><small>Things I've worked on</small></button>
-            <button type="button" data-open-app="games"><span class="computer-item-icon icon-games" aria-hidden="true">▰</span><strong>Games</strong><small>Your game collection</small></button>
+            <button type="button" data-open-app="games"><span class="computer-item-icon icon-games" aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span><strong>Games</strong><small>Your game collection</small></button>
             <button type="button" data-open-app="home"><span class="computer-item-icon icon-computer" aria-hidden="true">✿</span><strong>Personal website</strong><small>Back to the home page</small></button>
           </div>
           <p class="app-status">4 objects · Select an icon to open it</p>
@@ -228,22 +236,41 @@
 
       <section class="window app-window" id="games-app" data-window-id="games" aria-label="Games folder" hidden>
         <header class="titlebar">
-          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▰</span><span>Games — folder</span></div>
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span><span>Games — folder</span></div>
           <div class="window-controls" aria-label="Window controls">
             <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize Games">_</button>
             <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize Games">□</button>
             <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close Games">×</button>
           </div>
         </header>
-        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">empty folder</span></div>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 game folders</span></div>
         <div class="app-content games-content">
           <p class="eyebrow">YOUR GAME COLLECTION</p>
           <h2>Games</h2>
-          <div class="games-empty-state">
-            <span class="icon-art icon-games" aria-hidden="true">▰</span>
-            <div><strong>This folder is empty for now.</strong><p>Add your games here when you're ready.</p></div>
+          <div class="game-folder-grid">
+            <article class="game-folder-card">
+              <span class="game-folder-icon pacman-folder-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48"><path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#a97932"/><path d="M4 19h56l-4 22H8Z" fill="#dfb84f"/><circle cx="27" cy="29" r="9" fill="#f7dc53"/><path d="m27 29 9-6a10 10 0 0 1 0 12Z" fill="#916c34"/></svg>
+              </span>
+              <h3>Pac-Man</h3>
+              <small>Game folder</small>
+            </article>
+            <article class="game-folder-card">
+              <span class="game-folder-icon pong-folder-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48"><path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#347978"/><path d="M4 19h56l-4 22H8Z" fill="#74aaa0"/><ellipse cx="22" cy="28" rx="6" ry="9" transform="rotate(-24 22 28)" fill="#f1e7c9"/><path d="m25 35 6 6" stroke="#75543e" stroke-width="3" stroke-linecap="round"/><ellipse cx="42" cy="28" rx="6" ry="9" transform="rotate(24 42 28)" fill="#e58a62"/><path d="m39 35-6 6" stroke="#75543e" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="23" r="2.2" fill="#fff5ce"/></svg>
+              </span>
+              <h3>Ping Pong</h3>
+              <small>Game folder</small>
+            </article>
+            <article class="game-folder-card">
+              <span class="game-folder-icon minesweeper-folder-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48"><path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#495d70"/><path d="M4 19h56l-4 22H8Z" fill="#8299a5"/><path d="m32 15 2.4 7.2 6.7-3.4-3.5 6.8 7.4 2.4-7.4 2.4 3.5 6.8-6.7-3.4L32 41l-2.4-7.2-6.7 3.4 3.5-6.8-7.4-2.4 7.4-2.4-3.5-6.8 6.7 3.4Z" fill="#28313c"/><circle cx="32" cy="29" r="8" fill="#303c49"/><path d="M35 21q4-5 8-3" fill="none" stroke="#e8c776" stroke-width="2"/><circle cx="43" cy="18" r="2" fill="#e8c776"/></svg>
+              </span>
+              <h3>Minesweeper</h3>
+              <small>Game folder</small>
+            </article>
           </div>
-          <p class="app-status">0 games · Your future games will live here</p>
+          <p class="app-status">3 game folders · Add your games when you're ready</p>
         </div>
       </section>
 
@@ -275,7 +302,7 @@
           <button type="button" data-open-app="computer"><span aria-hidden="true">▣</span> My Computer</button>
           <button type="button" data-open-app="about"><span aria-hidden="true">▰</span> About me</button>
           <button type="button" data-open-app="projects"><span aria-hidden="true">▤</span> My projects</button>
-          <button type="button" data-open-app="games"><span aria-hidden="true">▰</span> Games</button>
+          <button type="button" data-open-app="games"><span aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span> Games</button>
           <a href="https://github.com/Jamil-08/Jamil-08.github.io" target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span> GitHub</a>
           <button type="button" class="shutdown-menu-item" id="shutdown-menu-item"><span aria-hidden="true">⏻</span> Shut Down...</button>
         </div>
