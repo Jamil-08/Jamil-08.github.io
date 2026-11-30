@@ -24,6 +24,10 @@
           <span class="icon-art icon-notes" aria-hidden="true">▤</span>
           <span>My projects</span>
         </button>
+        <button class="desktop-icon" type="button" data-open-app="games" aria-label="Open Games">
+          <span class="icon-art icon-games" aria-hidden="true">▰</span>
+          <span>Games</span>
+        </button>
       </div>
 
       <div class="desktop-sticker sticker-top" aria-hidden="true">✳<br>98</div>
@@ -162,7 +166,7 @@
             <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close My Computer">×</button>
           </div>
         </header>
-        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 items</span></div>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">4 items</span></div>
         <div class="app-content computer-content">
           <p class="eyebrow">WELCOME TO MY COMPUTER</p>
           <h2>Where do you want to go?</h2>
@@ -170,9 +174,10 @@
           <div class="computer-shortcuts">
             <button type="button" data-open-app="about"><span class="computer-item-icon icon-folder" aria-hidden="true">▰</span><strong>About me</strong><small>Background & interests</small></button>
             <button type="button" data-open-app="projects"><span class="computer-item-icon icon-notes" aria-hidden="true">▤</span><strong>My projects</strong><small>Things I've worked on</small></button>
+            <button type="button" data-open-app="games"><span class="computer-item-icon icon-games" aria-hidden="true">▰</span><strong>Games</strong><small>Your game collection</small></button>
             <button type="button" data-open-app="home"><span class="computer-item-icon icon-computer" aria-hidden="true">✿</span><strong>Personal website</strong><small>Back to the home page</small></button>
           </div>
-          <p class="app-status">3 objects · Select an icon to open it</p>
+          <p class="app-status">4 objects · Select an icon to open it</p>
         </div>
       </section>
 
@@ -221,6 +226,27 @@
         </div>
       </section>
 
+      <section class="window app-window" id="games-app" data-window-id="games" aria-label="Games folder" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▰</span><span>Games — folder</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize Games">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize Games">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close Games">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">empty folder</span></div>
+        <div class="app-content games-content">
+          <p class="eyebrow">YOUR GAME COLLECTION</p>
+          <h2>Games</h2>
+          <div class="games-empty-state">
+            <span class="icon-art icon-games" aria-hidden="true">▰</span>
+            <div><strong>This folder is empty for now.</strong><p>Add your games here when you're ready.</p></div>
+          </div>
+          <p class="app-status">0 games · Your future games will live here</p>
+        </div>
+      </section>
+
       <div class="desktop-message" id="desktop-message" hidden>
         <span class="message-icon" aria-hidden="true">☻</span>
         <p>Window closed.<br><strong>Nothing's really gone.</strong></p>
@@ -249,6 +275,7 @@
           <button type="button" data-open-app="computer"><span aria-hidden="true">▣</span> My Computer</button>
           <button type="button" data-open-app="about"><span aria-hidden="true">▰</span> About me</button>
           <button type="button" data-open-app="projects"><span aria-hidden="true">▤</span> My projects</button>
+          <button type="button" data-open-app="games"><span aria-hidden="true">▰</span> Games</button>
           <a href="https://github.com/Jamil-08/Jamil-08.github.io" target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span> GitHub</a>
           <button type="button" class="shutdown-menu-item" id="shutdown-menu-item"><span aria-hidden="true">⏻</span> Shut Down...</button>
         </div>

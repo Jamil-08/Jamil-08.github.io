@@ -139,6 +139,10 @@ a:focus-visible {
   color: #ffe083;
 }
 
+.icon-games {
+  color: #a9e3be;
+}
+
 .icon-notes {
   color: #f5eede;
 }
@@ -227,19 +231,33 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.app-window:nth-of-type(2) {
+#computer-app {
   top: clamp(22px, 12vh, 96px);
   left: clamp(16px, calc(50vw - 280px), 42vw);
 }
 
-.app-window:nth-of-type(3) {
+#about-app {
   top: clamp(22px, 16vh, 130px);
   left: clamp(16px, calc(50vw - 210px), 50vw);
 }
 
-.app-window:nth-of-type(4) {
+#projects-app {
   top: clamp(22px, 7vh, 64px);
   left: clamp(16px, calc(50vw - 350px), 34vw);
+}
+
+#games-app {
+  top: clamp(22px, 21vh, 160px);
+  left: clamp(16px, calc(50vw - 95px), 58vw);
+}
+
+#computer-app.is-maximized,
+#about-app.is-maximized,
+#projects-app.is-maximized,
+#games-app.is-maximized {
+  top: 0;
+  left: 0;
+  width: auto;
 }
 
 .app-window.is-maximized {
@@ -269,6 +287,21 @@ a:focus-visible {
   padding: 4px 5px 4px 9px;
   color: #fff;
   background: linear-gradient(90deg, #126b70, #327b91 68%, #739ca1);
+  cursor: grab;
+  touch-action: none;
+}
+
+.window.is-maximized .titlebar {
+  cursor: default;
+}
+
+.window.is-dragging {
+  transition: none;
+  user-select: none;
+}
+
+.window.is-dragging .titlebar {
+  cursor: grabbing;
 }
 
 .window-title {
@@ -904,6 +937,8 @@ h2 {
 }
 
 .start-button {
+  position: relative;
+  top: -5px;
   min-width: 75px;
   font-size: 12px;
 }
@@ -1226,6 +1261,31 @@ h2 {
   grid-row: span 2;
   font-size: 25px;
   text-align: center;
+}
+
+.games-empty-state {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 16px;
+  border: 1px dashed #b9c9bd;
+  background: rgba(255, 255, 255, .4);
+}
+
+.games-empty-state .icon-art {
+  flex: 0 0 auto;
+  font-size: 28px;
+}
+
+.games-empty-state strong {
+  font-size: 12px;
+}
+
+.games-empty-state p {
+  margin: 5px 0 0;
+  color: #657571;
+  font-size: 10px;
 }
 
 .app-project-list {
@@ -1689,19 +1749,13 @@ h2 {
     margin: -10px 0 18px;
   }
 
-  .app-window,
-  .app-window:nth-of-type(2),
-  .app-window:nth-of-type(3),
-  .app-window:nth-of-type(4) {
+  #computer-app,
+  #about-app,
+  #projects-app,
+  #games-app {
     top: 8vh;
     left: 12px;
     width: calc(100vw - 24px);
-  }
-
-  .app-window.is-maximized {
-    top: 0;
-    left: 0;
-    width: auto;
   }
 
   .desktop-icon {

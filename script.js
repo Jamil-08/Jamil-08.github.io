@@ -2,6 +2,7 @@ const siteWindow = document.querySelector("#site-window");
 const desktopMessage = document.querySelector("#desktop-message");
 const startButton = document.querySelector(".start-button");
 const startMenu = document.querySelector("#start-menu");
+const taskbar = document.querySelector(".taskbar");
 const taskbarApps = document.querySelector(".taskbar-apps");
 const shutdownConfirm = document.querySelector("#shutdown-confirm");
 const shutdownScreen = document.querySelector("#shutdown-screen");
@@ -17,10 +18,12 @@ const clock = document.querySelector("#clock");
 const windows = [...document.querySelectorAll(".window[data-window-id]")];
 const windowsById = new Map(windows.map((appWindow) => [appWindow.dataset.windowId, appWindow]));
 const closeTimers = new Map();
+const savedWindowBounds = new WeakMap();
 let activeWindowId = "home";
 let highestWindowOrder = 6;
 let shutdownTimer;
 let bootTimer;
+let draggedWindow;
 
 function isVisible(appWindow) {
   return !appWindow.hidden
@@ -41,6 +44,41 @@ function updateMaximizeButton(appWindow) {
   const isMaximized = appWindow.classList.contains("is-maximized");
   maximizeButton.textContent = isMaximized ? "❐" : "□";
   maximizeButton.setAttribute("aria-label", isMaximized ? "Restore window" : "Maximize window");
+}
+
+function getWindowBounds(appWindow) {
+  const { left, top, width, height } = appWindow.getBoundingClientRect();
+  return { left, top, width, height };
+}
+
+function setWindowBounds(appWindow, bounds) {
+  appWindow.style.position = "fixed";
+  appWindow.style.left = `${bounds.left}px`;
+  appWindow.style.top = `${bounds.top}px`;
+  appWindow.style.right = "auto";
+  appWindow.style.bottom = "auto";
+  appWindow.style.width = `${bounds.width}px`;
+  appWindow.style.margin = "0";
+}
+
+function clearWindowBounds(appWindow) {
+  ["position", "left", "top", "right", "bottom", "width", "margin"].forEach((property) => {
+    appWindow.style.removeProperty(property);
+  });
+}
+
+function toggleWindowMaximize(appWindow) {
+  if (appWindow.classList.contains("is-maximized")) {
+    const bounds = savedWindowBounds.get(appWindow);
+    appWindow.classList.remove("is-maximized");
+    if (bounds) setWindowBounds(appWindow, bounds);
+  } else {
+    savedWindowBounds.set(appWindow, getWindowBounds(appWindow));
+    clearWindowBounds(appWindow);
+    appWindow.classList.add("is-maximized");
+  }
+  updateMaximizeButton(appWindow);
+  focusWindow(appWindow);
 }
 
 function updateTaskbarButton(appWindow) {
@@ -119,6 +157,10 @@ function openApp(windowId) {
 }
 
 function finishClose(appWindow) {
+  if (appWindow.classList.contains("is-maximized")) {
+    const bounds = savedWindowBounds.get(appWindow);
+    if (bounds) setWindowBounds(appWindow, bounds);
+  }
   appWindow.classList.remove("is-closing", "is-maximized", "is-minimized");
   if (appWindow === siteWindow) {
     appWindow.classList.add("is-closed");
@@ -153,6 +195,8 @@ function restoreDesktop() {
     updateMaximizeButton(appWindow);
     updateTaskbarButton(appWindow);
   });
+  clearWindowBounds(siteWindow);
+  savedWindowBounds.delete(siteWindow);
   siteWindow.classList.add("is-maximized");
   siteWindow.scrollTop = 0;
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -171,6 +215,70 @@ function restoreDesktop() {
   switchHint.textContent = "PRESS TO POWER ON";
   openApp("home");
 }
+
+document.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+
+  const titlebar = event.target.closest(".titlebar");
+  const appWindow = titlebar?.closest(".window[data-window-id]");
+  if (
+    !appWindow
+    || appWindow.classList.contains("is-maximized")
+    || event.target.closest("button, a, input, select, textarea")
+  ) return;
+
+  const bounds = getWindowBounds(appWindow);
+  setWindowBounds(appWindow, bounds);
+  savedWindowBounds.set(appWindow, bounds);
+  draggedWindow = {
+    appWindow,
+    titlebar,
+    pointerId: event.pointerId,
+    pointerX: event.clientX,
+    pointerY: event.clientY,
+    left: bounds.left,
+    top: bounds.top,
+    width: bounds.width,
+    height: bounds.height,
+  };
+  appWindow.classList.add("is-dragging");
+  if (typeof titlebar.setPointerCapture === "function") {
+    titlebar.setPointerCapture(event.pointerId);
+  }
+  event.preventDefault();
+});
+
+document.addEventListener("pointermove", (event) => {
+  if (!draggedWindow || event.pointerId !== draggedWindow.pointerId) return;
+
+  const maxLeft = Math.max(0, window.innerWidth - draggedWindow.width);
+  const maxTop = Math.max(0, window.innerHeight - taskbar.getBoundingClientRect().height - draggedWindow.height);
+  const left = Math.min(maxLeft, Math.max(0, draggedWindow.left + event.clientX - draggedWindow.pointerX));
+  const top = Math.min(maxTop, Math.max(0, draggedWindow.top + event.clientY - draggedWindow.pointerY));
+  draggedWindow.appWindow.style.left = `${left}px`;
+  draggedWindow.appWindow.style.top = `${top}px`;
+  savedWindowBounds.set(draggedWindow.appWindow, {
+    left,
+    top,
+    width: draggedWindow.width,
+    height: draggedWindow.height,
+  });
+});
+
+function finishWindowDrag(event) {
+  if (!draggedWindow || event.pointerId !== draggedWindow.pointerId) return;
+  draggedWindow.appWindow.classList.remove("is-dragging");
+  if (
+    typeof draggedWindow.titlebar.hasPointerCapture === "function"
+    && draggedWindow.titlebar.hasPointerCapture(event.pointerId)
+  ) {
+    draggedWindow.titlebar.releasePointerCapture(event.pointerId);
+  }
+  draggedWindow = undefined;
+}
+
+document.addEventListener("pointerup", finishWindowDrag);
+document.addEventListener("pointercancel", finishWindowDrag);
 
 document.addEventListener("click", (event) => {
   const openButton = event.target.closest("[data-open-app]");
@@ -194,9 +302,7 @@ document.addEventListener("click", (event) => {
     if (action === "minimize") {
       minimizeWindow(appWindow);
     } else if (action === "maximize") {
-      appWindow.classList.toggle("is-maximized");
-      updateMaximizeButton(appWindow);
-      focusWindow(appWindow);
+      toggleWindowMaximize(appWindow);
     } else if (action === "close") {
       closeWindow(appWindow);
     }
@@ -229,6 +335,8 @@ document.querySelector("#cancel-shutdown-button").addEventListener("click", canc
 function showWebsiteMaximized() {
   windows.forEach((appWindow) => {
     if (appWindow === siteWindow) {
+      clearWindowBounds(appWindow);
+      savedWindowBounds.delete(appWindow);
       appWindow.hidden = false;
       appWindow.classList.remove("is-minimized", "is-closed", "is-closing");
       appWindow.classList.add("is-maximized");
