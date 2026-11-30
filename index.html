@@ -89,7 +89,7 @@
                 </div>
               </div>
               <span class="photo-sticker">HELLO!<br><span>☺</span></span>
-              <span class="hero-art-label">FIG. 01 — ME, EVENTUALLY</span>
+              <span class="hero-art-label">MY FIRST CREATION</span>
             </div>
           </section>
 
@@ -242,7 +242,7 @@
           </div>
         </header>
         <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 game folders</span></div>
-        <div class="app-content games-content">
+        <div class="app-content games-content" id="games-library">
           <p class="eyebrow">YOUR GAME COLLECTION</p>
           <h2>Games</h2>
           <div class="game-folder-grid">
@@ -253,13 +253,13 @@
               <h3>Pac-Man</h3>
               <small>Game folder</small>
             </article>
-            <article class="game-folder-card">
+            <button class="game-folder-card" type="button" data-launch-game="ping-pong" aria-label="Play Ping Pong">
               <span class="game-folder-icon pong-folder-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 48"><path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#347978"/><path d="M4 19h56l-4 22H8Z" fill="#74aaa0"/><ellipse cx="22" cy="28" rx="6" ry="9" transform="rotate(-24 22 28)" fill="#f1e7c9"/><path d="m25 35 6 6" stroke="#75543e" stroke-width="3" stroke-linecap="round"/><ellipse cx="42" cy="28" rx="6" ry="9" transform="rotate(24 42 28)" fill="#e58a62"/><path d="m39 35-6 6" stroke="#75543e" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="23" r="2.2" fill="#fff5ce"/></svg>
               </span>
               <h3>Ping Pong</h3>
-              <small>Game folder</small>
-            </article>
+              <small>Play game</small>
+            </button>
             <article class="game-folder-card">
               <span class="game-folder-icon minesweeper-folder-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 48"><path d="M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v21H4Z" fill="#495d70"/><path d="M4 19h56l-4 22H8Z" fill="#8299a5"/><path d="m32 15 2.4 7.2 6.7-3.4-3.5 6.8 7.4 2.4-7.4 2.4 3.5 6.8-6.7-3.4L32 41l-2.4-7.2-6.7 3.4 3.5-6.8-7.4-2.4 7.4-2.4-3.5-6.8 6.7 3.4Z" fill="#28313c"/><circle cx="32" cy="29" r="8" fill="#303c49"/><path d="M35 21q4-5 8-3" fill="none" stroke="#e8c776" stroke-width="2"/><circle cx="43" cy="18" r="2" fill="#e8c776"/></svg>
@@ -269,6 +269,20 @@
             </article>
           </div>
           <p class="app-status">3 game folders · Add your games when you're ready</p>
+        </div>
+        <div class="app-content pong-game-content" id="pong-game-content" hidden>
+          <div class="pong-toolbar">
+            <button class="pixel-button pong-back-button" type="button" data-show-games>← Game folders</button>
+            <a href="https://github.com/jakesgordon/javascript-pong" target="_blank" rel="noreferrer">Jake Gordon's MIT-licensed game ↗</a>
+          </div>
+          <iframe
+            class="pong-game-frame"
+            id="pong-game-frame"
+            title="Ping Pong game by Jake Gordon"
+            data-src="games/ping-pong/index.html"
+            loading="lazy"
+            tabindex="0"
+          ></iframe>
         </div>
       </section>
 

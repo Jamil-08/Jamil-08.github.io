@@ -1257,8 +1257,25 @@ h2 {
   min-height: 125px;
   padding: 11px 6px;
   border: 1px solid #c5cabe;
+  color: var(--ink);
   background: rgba(255, 255, 255, .42);
+  font: inherit;
   text-align: center;
+}
+
+button.game-folder-card {
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+
+button.game-folder-card:hover {
+  background: rgba(202, 235, 212, .78);
+  transform: translateY(-2px);
+}
+
+button.game-folder-card:focus-visible {
+  outline: 2px solid #176f72;
+  outline-offset: 3px;
 }
 
 .game-folder-icon {
@@ -1283,6 +1300,38 @@ h2 {
 .game-folder-card small {
   color: #657571;
   font-size: 9px;
+}
+
+.pong-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #657571;
+  font-size: 9px;
+}
+
+.pong-back-button {
+  min-height: 32px;
+}
+
+.pong-toolbar a {
+  color: #176f72;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pong-toolbar a:hover {
+  text-decoration: underline;
+}
+
+.pong-game-frame {
+  display: block;
+  width: 100%;
+  height: min(64vh, 560px);
+  border: 2px solid #183d46;
+  background: #10272a;
 }
 
 .app-project-list {

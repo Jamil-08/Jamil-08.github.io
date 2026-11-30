@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ping Pong — Open-source game</title>
+    <link rel="stylesheet" href="pong.css">
+  </head>
+  <body>
+    <header id="game-instructions">
+      <strong>Ping Pong</strong>
+      <span>Press 1 for one player or 2 for two players.</span>
+      <span>Player 1: Q/A · Player 2: P/L · Esc: quit</span>
+    </header>
+    <canvas id="game" width="640" height="480">
+      Your browser does not support canvas. Use the game controls above to play Ping Pong.
+    </canvas>
+    <script src="game.js"></script>
+    <script src="pong.js"></script>
+    <script>
+      Game.ready(function () {
+        Game.start("game", Pong, { sound: true, stats: false, footprints: false, predictions: false });
+      });
+    </script>
+  </body>
+</html>

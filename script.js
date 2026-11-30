@@ -15,6 +15,9 @@ const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
+const gamesLibrary = document.querySelector("#games-library");
+const pongGameContent = document.querySelector("#pong-game-content");
+const pongGameFrame = document.querySelector("#pong-game-frame");
 const windows = [...document.querySelectorAll(".window[data-window-id]")];
 const windowsById = new Map(windows.map((appWindow) => [appWindow.dataset.windowId, appWindow]));
 const closeTimers = new Map();
@@ -156,6 +159,23 @@ function openApp(windowId) {
   focusWindow(appWindow);
 }
 
+function showGamesLibrary() {
+  pongGameFrame.removeAttribute("src");
+  pongGameContent.hidden = true;
+  gamesLibrary.hidden = false;
+}
+
+function launchPingPong() {
+  gamesLibrary.hidden = true;
+  pongGameContent.hidden = false;
+  if (!pongGameFrame.hasAttribute("src")) {
+    pongGameFrame.addEventListener("load", () => pongGameFrame.focus(), { once: true });
+    pongGameFrame.src = pongGameFrame.dataset.src;
+  } else {
+    pongGameFrame.focus();
+  }
+}
+
 function finishClose(appWindow) {
   if (appWindow.classList.contains("is-maximized")) {
     const bounds = savedWindowBounds.get(appWindow);
@@ -173,6 +193,7 @@ function finishClose(appWindow) {
 }
 
 function closeWindow(appWindow) {
+  if (appWindow.id === "games-app") showGamesLibrary();
   window.clearTimeout(closeTimers.get(appWindow));
   appWindow.classList.remove("is-opening");
   appWindow.classList.add("is-closing");
@@ -180,6 +201,7 @@ function closeWindow(appWindow) {
 }
 
 function minimizeWindow(appWindow) {
+  if (appWindow.id === "games-app") showGamesLibrary();
   appWindow.classList.remove("is-opening");
   appWindow.classList.add("is-minimized");
   updateTaskbarButton(appWindow);
@@ -281,6 +303,18 @@ document.addEventListener("pointerup", finishWindowDrag);
 document.addEventListener("pointercancel", finishWindowDrag);
 
 document.addEventListener("click", (event) => {
+  const gameLauncher = event.target.closest("[data-launch-game]");
+  if (gameLauncher) {
+    launchPingPong();
+    return;
+  }
+
+  const showGamesButton = event.target.closest("[data-show-games]");
+  if (showGamesButton) {
+    showGamesLibrary();
+    return;
+  }
+
   const openButton = event.target.closest("[data-open-app]");
   if (openButton) {
     openApp(openButton.dataset.openApp);
@@ -333,6 +367,7 @@ document.querySelector("#cancel-shutdown").addEventListener("click", cancelShutd
 document.querySelector("#cancel-shutdown-button").addEventListener("click", cancelShutdown);
 
 function showWebsiteMaximized() {
+  showGamesLibrary();
   windows.forEach((appWindow) => {
     if (appWindow === siteWindow) {
       clearWindowBounds(appWindow);
