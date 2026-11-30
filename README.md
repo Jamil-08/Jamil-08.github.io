@@ -9,4 +9,4 @@ A one-page portfolio styled as a slightly scruffy Windows 98 desktop, made for t
 - Replace each project card's prompt with its title, description, and project photos or screenshots.
 - Update the footer year and GitHub URL if your repository changes.
 
-The site includes Home, About, Project 1, Hour of Code, and Robotics sections, a responsive layout, a working Start menu and window controls, and a live taskbar clock. The glass-like surfaces are decorative and fall back to solid colors when `backdrop-filter` is unavailable.
+The site includes Home, About, Project 1, Hour of Code, and Robotics sections, plus separate My Computer, About me, and My projects desktop apps. The Start menu includes a Windows 98-style shutdown/restart simulation; it only changes the page and never shuts down the actual computer. App windows can be minimized, maximized to the viewport while leaving the taskbar visible, and closed. The responsive layout includes opening/closing animations and a live taskbar clock. The glass-like surfaces are decorative and fall back to solid colors when `backdrop-filter` is unavailable.

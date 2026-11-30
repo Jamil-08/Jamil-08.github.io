@@ -12,24 +12,24 @@
   <body>
     <main class="desktop" id="home">
       <div class="desktop-icons" aria-label="Desktop shortcuts">
-        <a class="desktop-icon" href="#home">
+        <button class="desktop-icon" type="button" data-open-app="computer" aria-label="Open My Computer">
           <span class="icon-art icon-computer" aria-hidden="true">▣</span>
           <span>My computer</span>
-        </a>
-        <a class="desktop-icon" href="#about">
+        </button>
+        <button class="desktop-icon" type="button" data-open-app="about" aria-label="Open About me">
           <span class="icon-art icon-folder" aria-hidden="true">▰</span>
           <span>About me</span>
-        </a>
-        <a class="desktop-icon" href="#projects">
+        </button>
+        <button class="desktop-icon" type="button" data-open-app="projects" aria-label="Open My projects">
           <span class="icon-art icon-notes" aria-hidden="true">▤</span>
           <span>My projects</span>
-        </a>
+        </button>
       </div>
 
       <div class="desktop-sticker sticker-top" aria-hidden="true">✳<br>98</div>
       <div class="desktop-sticker sticker-bottom" aria-hidden="true">GOOD<br>VIBES<br>ONLY</div>
 
-      <section class="window" id="site-window" aria-label="Jamil's personal website">
+      <section class="window" id="site-window" data-window-id="home" aria-label="Jamil's personal website">
         <header class="titlebar">
           <div class="window-title">
             <span class="titlebar-mark" aria-hidden="true">✿</span>
@@ -153,6 +153,74 @@
         </div>
       </section>
 
+      <section class="window app-window" id="computer-app" data-window-id="computer" aria-label="My Computer" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▣</span><span>My Computer</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize My Computer">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize My Computer">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close My Computer">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 items</span></div>
+        <div class="app-content computer-content">
+          <p class="eyebrow">WELCOME TO MY COMPUTER</p>
+          <h2>Where do you want to go?</h2>
+          <div class="computer-drive"><span aria-hidden="true">💾</span><div><strong>Local Disk (C:)</strong><small>Personal files & little projects</small></div></div>
+          <div class="computer-shortcuts">
+            <button type="button" data-open-app="about"><span class="computer-item-icon icon-folder" aria-hidden="true">▰</span><strong>About me</strong><small>Background & interests</small></button>
+            <button type="button" data-open-app="projects"><span class="computer-item-icon icon-notes" aria-hidden="true">▤</span><strong>My projects</strong><small>Things I've worked on</small></button>
+            <button type="button" data-open-app="home"><span class="computer-item-icon icon-computer" aria-hidden="true">✿</span><strong>Personal website</strong><small>Back to the home page</small></button>
+          </div>
+          <p class="app-status">3 objects · Select an icon to open it</p>
+        </div>
+      </section>
+
+      <section class="window app-window" id="about-app" data-window-id="about" aria-label="About me" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▰</span><span>About me — profile</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize About me">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize About me">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close About me">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">profile.txt</span></div>
+        <div class="app-content">
+          <p class="eyebrow">THE PERSON BEHIND THE PIXELS</p>
+          <h2>A little about me</h2>
+          <p class="app-intro">The short version of my background belongs here. Add a few details about where you're from, what you're studying, and what you like doing.</p>
+          <div class="profile-facts app-profile-facts">
+            <div class="fact-row"><span>STUDYING</span><strong>Add your field or major</strong></div>
+            <div class="fact-row"><span>INTO</span><strong>Add a few real interests</strong></div>
+            <div class="fact-row"><span>LEARNING</span><strong>HTML, CSS & JavaScript</strong></div>
+          </div>
+          <p class="app-status">Edit this window in index.html to make it yours.</p>
+        </div>
+      </section>
+
+      <section class="window app-window" id="projects-app" data-window-id="projects" aria-label="My projects" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▤</span><span>My projects — folder</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize My projects">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize My projects">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close My projects">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 project files</span></div>
+        <div class="app-content">
+          <p class="eyebrow">THINGS I'VE MADE / TRIED / LEARNED</p>
+          <h2>The projects folder</h2>
+          <div class="app-project-list">
+            <article><span class="app-project-icon project-lilac" aria-hidden="true">▧</span><div><h3>Project 1</h3><p>Add the project title, what you made, and one thing you learned.</p><span class="project-tag">YOUR DESCRIPTION</span></div></article>
+            <article><span class="app-project-icon project-peach" aria-hidden="true">⌘</span><div><h3>Hour of Code</h3><p>Add a note about the activity and what it was like to take part.</p><span class="project-tag">YOUR DESCRIPTION</span></div></article>
+            <article><span class="app-project-icon project-blue" aria-hidden="true">⚙</span><div><h3>Robotics</h3><p>Add what your robot did, your role, and a photo or screenshot.</p><span class="project-tag">YOUR DESCRIPTION</span></div></article>
+          </div>
+          <p class="app-status">3 project files · Add your own screenshots and details</p>
+        </div>
+      </section>
+
       <div class="desktop-message" id="desktop-message" hidden>
         <span class="message-icon" aria-hidden="true">☻</span>
         <p>Window closed.<br><strong>Nothing's really gone.</strong></p>
@@ -164,8 +232,10 @@
           <span class="start-flag" aria-hidden="true">✿</span> Start
         </button>
         <div class="taskbar-divider" aria-hidden="true"></div>
-        <button class="taskbar-app" type="button" data-window-action="restore">
-          <span aria-hidden="true">▣</span> JAMIL.EXE — personal website
+        <div class="taskbar-apps" aria-label="Open applications">
+          <button class="taskbar-app is-active" type="button" data-taskbar-app="home" aria-pressed="true">
+            <span aria-hidden="true">✿</span> JAMIL.EXE
+          </button>
         </button>
         <div class="system-tray">
           <span class="tray-symbol" aria-hidden="true">◖</span>
@@ -176,12 +246,278 @@
       <div class="start-menu" id="start-menu" hidden>
         <div class="start-menu-brand"><span>WINDOWS</span><strong>98</strong></div>
         <div class="start-menu-items">
-          <a href="#home"><span aria-hidden="true">▣</span> Home</a>
-          <a href="#about"><span aria-hidden="true">▰</span> About me</a>
-          <a href="#projects"><span aria-hidden="true">▤</span> Projects</a>
+          <button type="button" data-open-app="computer"><span aria-hidden="true">▣</span> My Computer</button>
+          <button type="button" data-open-app="about"><span aria-hidden="true">▰</span> About me</button>
+          <button type="button" data-open-app="projects"><span aria-hidden="true">▤</span> My projects</button>
           <a href="https://github.com/Jamil-08/Jamil-08.github.io" target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span> GitHub</a>
+          <button type="button" class="shutdown-menu-item" id="shutdown-menu-item"><span aria-hidden="true">⏻</span> Shut Down...</button>
         </div>
       </div>
+
+      <section class="shutdown-confirm" id="shutdown-confirm" role="dialog" aria-modal="true" aria-labelledby="shutdown-title" hidden>
+        <header class="shutdown-titlebar"><span id="shutdown-title">Shut Down Windows</span><button type="button" class="window-control close-control" id="cancel-shutdown" aria-label="Close shutdown dialog">×</button></header>
+        <div class="shutdown-dialog-content">
+          <span class="shutdown-dialog-icon" aria-hidden="true">◉</span>
+          <p>What do you want the computer to do?</p>
+          <label><input type="radio" name="shutdown-choice" value="shutdown" checked> Shut down</label>
+          <label><input type="radio" name="shutdown-choice" value="restart"> Restart</label>
+          <div class="shutdown-dialog-buttons">
+            <button type="button" class="pixel-button" id="confirm-shutdown">OK</button>
+            <button type="button" class="pixel-button cancel-button" id="cancel-shutdown-button">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="shutdown-screen" id="shutdown-screen" aria-label="Macintosh II shutdown scene" hidden>
+        <div class="shutdown-room" id="shutdown-room">
+          <div class="room-topline">
+            <span>JAMIL'S RETRO LAB <i></i> SYSTEM 01</span>
+            <span id="room-clock">OCT 1998&nbsp; · &nbsp;9:41 PM</span>
+          </div>
+
+          <div class="shutdown-screen-content">
+            <p class="scene-eyebrow">POWERING DOWN</p>
+            <h2 class="scene-heading">Good night, Macintosh.</h2>
+            <p class="shutdown-status" id="shutdown-status" aria-live="polite">The room is quiet. Your Macintosh II is ready for its next boot.</p>
+
+            <div class="macintosh-stage">
+              <svg class="macintosh-illustration" viewBox="0 0 1100 760" role="img" aria-labelledby="mac-title mac-description">
+                <title id="mac-title">A detailed Macintosh II setup on a wooden desk</title>
+                <desc id="mac-description">A vintage beige CRT monitor, Macintosh II desktop computer, keyboard, mouse, floppy disks and desk lamp in a warm late-night study. The screen says it is safe to turn off the computer.</desc>
+                <defs>
+                  <linearGradient id="room-wall" x2="0" y2="1">
+                    <stop stop-color="#29343a"/>
+                    <stop offset="1" stop-color="#46433c"/>
+                  </linearGradient>
+                  <radialGradient id="lamp-glow">
+                    <stop stop-color="#eebd70" stop-opacity=".42"/>
+                    <stop offset="1" stop-color="#eebd70" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="desk-top" x2=".1" y2="1">
+                    <stop stop-color="#926747"/>
+                    <stop offset=".45" stop-color="#704c35"/>
+                    <stop offset="1" stop-color="#4c3429"/>
+                  </linearGradient>
+                  <linearGradient id="desk-edge" x2="0" y2="1">
+                    <stop stop-color="#6c4830"/>
+                    <stop offset="1" stop-color="#382923"/>
+                  </linearGradient>
+                  <linearGradient id="plastic-face" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#f2efdf"/>
+                    <stop offset=".48" stop-color="#d8d5c6"/>
+                    <stop offset="1" stop-color="#a9aa9f"/>
+                  </linearGradient>
+                  <linearGradient id="plastic-side" x2="1" y2="1">
+                    <stop stop-color="#a5a69c"/>
+                    <stop offset=".5" stop-color="#85877e"/>
+                    <stop offset="1" stop-color="#c1bfb1"/>
+                  </linearGradient>
+                  <linearGradient id="screen-glass" x1="0" y1="0" x2=".9" y2="1">
+                    <stop stop-color="#202b2d"/>
+                    <stop offset=".45" stop-color="#394342"/>
+                    <stop offset="1" stop-color="#182224"/>
+                  </linearGradient>
+                  <linearGradient id="keyboard-face" x2=".2" y2="1">
+                    <stop stop-color="#efecdc"/>
+                    <stop offset="1" stop-color="#aaa99f"/>
+                  </linearGradient>
+                  <filter id="hardware-shadow" x="-.25" y="-.3" width="1.6" height="1.8">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+                    <feOffset dy="13"/>
+                    <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+                    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <filter id="soft-lamp">
+                    <feGaussianBlur stdDeviation="18"/>
+                  </filter>
+                  <pattern id="plastic-grain" width="5" height="5" patternUnits="userSpaceOnUse">
+                    <circle cx="1" cy="1" r=".55" fill="#6e706b" opacity=".18"/>
+                    <circle cx="4" cy="3" r=".45" fill="#fff" opacity=".2"/>
+                  </pattern>
+                  <pattern id="wood-grain" width="170" height="42" patternUnits="userSpaceOnUse">
+                    <path d="M0 10 C40 3 82 18 170 8 M0 28 C65 20 110 38 170 26" fill="none" stroke="#d6aa73" stroke-opacity=".16" stroke-width="2"/>
+                    <path d="M18 37 C55 31 90 40 127 35" fill="none" stroke="#271b15" stroke-opacity=".2"/>
+                  </pattern>
+                </defs>
+
+                <rect width="1100" height="760" fill="url(#room-wall)"/>
+                <path d="M0 0H1100V85H0Z" fill="#1e282e" opacity=".35"/>
+                <path d="M55 0V480M106 0V460M992 0V470M1043 0V480" stroke="#d1b58a" stroke-opacity=".06" stroke-width="2"/>
+                <ellipse cx="835" cy="269" rx="370" ry="296" fill="url(#lamp-glow)"/>
+                <ellipse cx="831" cy="278" rx="210" ry="188" fill="#e1ae67" opacity=".055" filter="url(#soft-lamp)"/>
+
+                <g opacity=".8">
+                  <path d="M70 279H223V290H70Z" fill="#211f1d"/>
+                  <path d="M79 278V191H215V278" fill="#303538" stroke="#837260" stroke-width="4"/>
+                  <path d="M89 201H204V268H89Z" fill="#7d705c"/>
+                  <path d="M98 211H195V263H98Z" fill="#d0bd9b" opacity=".6"/>
+                  <path d="M119 263V227M141 263V217M163 263V230" stroke="#423a32" stroke-width="5"/>
+                  <path d="M126 231H157" stroke="#efe2c5" stroke-width="3" opacity=".6"/>
+                </g>
+
+                <g opacity=".8">
+                  <path d="M883 175H1032V185H883Z" fill="#1e2426"/>
+                  <path d="M900 164V83H1015V164" fill="#5c4331"/>
+                  <path d="M908 92H1007V159H908Z" fill="#171f23"/>
+                  <path d="M915 99H1000V153H915Z" fill="#a96f43"/>
+                  <path d="M916 98L998 153M950 98L998 128" stroke="#e1b273" stroke-opacity=".35" stroke-width="2"/>
+                  <circle cx="1003" cy="96" r="3" fill="#e2bb8b"/>
+                </g>
+
+                <g>
+                  <path d="M898 377L921 258L936 255L922 378" fill="#272b2c"/>
+                  <path d="M888 260Q926 220 970 260L953 278H902Z" fill="#c59a5e"/>
+                  <path d="M903 258Q928 238 958 258" fill="none" stroke="#f1d29a" stroke-width="3" opacity=".65"/>
+                  <ellipse cx="927" cy="383" rx="51" ry="9" fill="#28292a"/>
+                  <ellipse cx="927" cy="380" rx="48" ry="7" fill="#8a6c4b"/>
+                </g>
+
+                <path d="M0 484H1100V760H0Z" fill="#282521"/>
+                <path d="M0 493L1100 480V660L0 682Z" fill="url(#desk-top)"/>
+                <path d="M0 493L1100 480V660L0 682Z" fill="url(#wood-grain)" opacity=".8"/>
+                <path d="M0 657L1100 636V701L0 728Z" fill="url(#desk-edge)"/>
+                <path d="M48 728L64 728V760H48ZM1031 700L1048 700V760H1031Z" fill="#342921"/>
+                <path d="M0 651L1100 631" stroke="#c28c57" stroke-opacity=".4" stroke-width="4"/>
+
+                <ellipse cx="551" cy="547" rx="365" ry="48" fill="#17191a" opacity=".57" filter="url(#soft-lamp)"/>
+
+                <g filter="url(#hardware-shadow)">
+                  <path d="M267 405L842 417L902 452L318 443Z" fill="#f3f0e2" stroke="#898a80" stroke-width="3"/>
+                  <path d="M318 443L902 452L890 535L303 522Z" fill="url(#plastic-face)" stroke="#85867e" stroke-width="3"/>
+                  <path d="M842 417L902 452L890 535L833 494Z" fill="url(#plastic-side)" stroke="#7d7e76" stroke-width="3"/>
+                  <path d="M318 443L902 452L890 535L303 522Z" fill="url(#plastic-grain)" opacity=".75"/>
+                  <path d="M330 451L824 459" stroke="#fffef0" stroke-opacity=".62" stroke-width="3"/>
+                  <path d="M337 502L412 504L409 516L335 514Z" fill="#4a4942" stroke="#85857c" stroke-width="2"/>
+                  <path d="M346 505L405 507" stroke="#252827" stroke-width="4"/>
+                  <circle cx="427" cy="509" r="5" fill="#77786e" stroke="#f4f0e1" stroke-width="2"/>
+                  <circle cx="448" cy="510" r="4" fill="#5c6358"/>
+                  <text x="777" y="513" fill="#66675e" font-size="12" font-family="Arial, sans-serif" font-weight="600" letter-spacing="1">Macintosh II</text>
+                  <path d="M844 481L880 483M842 487L877 489M840 493L875 495M838 499L873 501M836 505L871 507M834 511L869 513" stroke="#75766e" stroke-width="2" opacity=".78"/>
+                  <circle cx="863" cy="464" r="3" fill="#6f746a"/>
+                  <circle cx="879" cy="466" r="3" fill="#6f746a"/>
+                  <circle cx="317" cy="515" r="3" fill="#76766e"/>
+                  <circle cx="873" cy="525" r="3" fill="#76766e"/>
+                </g>
+
+                <g filter="url(#hardware-shadow)">
+                  <path d="M360 83Q360 67 380 68L783 84Q802 85 801 104L785 388Q784 407 765 406L373 390Q354 389 355 370Z" fill="#777b75" stroke="#666a64" stroke-width="5"/>
+                  <path d="M331 82Q332 61 354 62L772 78Q797 79 796 102L780 387Q779 408 757 407L350 390Q328 389 330 366Z" fill="url(#plastic-face)" stroke="#898a82" stroke-width="4"/>
+                  <path d="M331 82Q332 61 354 62L772 78Q797 79 796 102L780 387Q779 408 757 407L350 390Q328 389 330 366Z" fill="url(#plastic-grain)" opacity=".68"/>
+                  <path d="M348 94Q349 79 366 80L750 94Q769 95 768 112L755 339Q754 357 737 356L367 342Q350 341 351 324Z" fill="#4f514c" stroke="#aaa99e" stroke-width="5"/>
+                  <path d="M359 101Q360 90 373 91L741 105Q757 105 756 119L743 320Q742 336 727 335L375 322Q361 322 362 308Z" fill="url(#screen-glass)" stroke="#171c1d" stroke-width="5"/>
+                  <path d="M366 104Q367 95 380 96L731 109Q744 110 743 121L730 165L372 153Z" fill="#fff" opacity=".035"/>
+                  <path d="M384 99L504 103" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+                  <path d="M360 341L746 355L742 379L358 365Z" fill="#cfccbd" opacity=".9"/>
+                  <text x="530" y="374" fill="#686960" font-size="11" font-family="Arial, sans-serif" letter-spacing="1.7">Macintosh II</text>
+                  <circle cx="731" cy="372" r="3.5" fill="#b9b8ad"/>
+                  <circle cx="732" cy="372" r="1.7" fill="#7e8d70"/>
+                  <path d="M340 119L337 176M337 189L334 251" stroke="#fff" stroke-opacity=".34" stroke-width="2"/>
+                  <path d="M778 124L774 187M773 199L770 257" stroke="#76786f" stroke-opacity=".4" stroke-width="2"/>
+                  <circle cx="344" cy="91" r="2" fill="#8d8e86"/>
+                  <circle cx="779" cy="96" r="2" fill="#77796f"/>
+                  <circle cx="337" cy="369" r="2" fill="#888a81"/>
+                  <circle cx="769" cy="386" r="2" fill="#888a81"/>
+                </g>
+
+                <g class="mac-screen mac-screen-shutdown">
+                  <rect x="376" y="112" width="361" height="213" fill="#26302e"/>
+                  <path d="M376 112H737V130H376Z" fill="#c9c8b9"/>
+                  <circle cx="388" cy="121" r="4" fill="#414744"/>
+                  <path d="M399 121H493" stroke="#555b55" stroke-width="2"/>
+                  <text x="556" y="208" fill="#d9dfd3" text-anchor="middle" font-size="13" font-family="Courier New, monospace">It is now safe to turn off</text>
+                  <text x="556" y="229" fill="#d9dfd3" text-anchor="middle" font-size="13" font-family="Courier New, monospace">your Macintosh II.</text>
+                  <path d="M507 255H606" stroke="#728277" stroke-width="1"/>
+                  <text x="556" y="277" fill="#94a293" text-anchor="middle" font-size="9" font-family="Courier New, monospace">SYSTEM HALTED · OCT 1998</text>
+                  <path d="M387 314H724" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>
+                </g>
+
+                <g class="mac-screen mac-screen-boot">
+                  <rect x="376" y="112" width="361" height="213" fill="#b8b8b2"/>
+                  <rect x="376" y="112" width="361" height="17" fill="#232727"/>
+                  <text x="385" y="124" fill="#f1f0e8" font-size="9" font-family="Geneva, Arial, sans-serif">  File  Edit  Special</text>
+                  <rect x="445" y="161" width="224" height="118" fill="#e2e1d8" stroke="#282b2a" stroke-width="2"/>
+                  <path d="M445 161H669V180H445Z" fill="#414541"/>
+                  <path d="M453 170H659" stroke="#eee" stroke-opacity=".76" stroke-width="2"/>
+                  <circle cx="557" cy="197" r="9" fill="#7b8078"/>
+                  <path d="M551 197H563M557 191V203" stroke="#e8e7dd" stroke-width="1"/>
+                  <text x="557" y="221" fill="#202423" text-anchor="middle" font-size="12" font-family="Geneva, Arial, sans-serif">Welcome to Macintosh</text>
+                  <text x="557" y="237" fill="#535750" text-anchor="middle" font-size="8" font-family="Geneva, Arial, sans-serif">Starting up your Macintosh II...</text>
+                  <rect x="477" y="248" width="160" height="9" fill="#f8f7ef" stroke="#555851" stroke-width="1"/>
+                  <rect class="boot-progress" x="480" y="251" width="0" height="3" fill="#424943"/>
+                </g>
+
+                <g class="mac-screen mac-screen-desktop">
+                  <rect x="376" y="112" width="361" height="213" fill="#b7b7b0"/>
+                  <rect x="376" y="112" width="361" height="17" fill="#272b2a"/>
+                  <text x="385" y="124" fill="#f4f2e9" font-size="9" font-family="Geneva, Arial, sans-serif">  File  Edit  View  Special</text>
+                  <path d="M376 146H737M376 163H737M376 180H737M376 197H737M376 214H737M376 231H737M376 248H737M376 265H737M376 282H737M376 299H737M410 130V325M444 130V325M478 130V325M512 130V325M546 130V325M580 130V325M614 130V325M648 130V325M682 130V325M716 130V325" stroke="#777b74" stroke-opacity=".13" stroke-width="1"/>
+                  <rect x="397" y="151" width="122" height="88" fill="#e7e6dd" stroke="#303431" stroke-width="2"/>
+                  <path d="M397 151H519V165H397Z" fill="#3b403d"/>
+                  <text x="404" y="161" fill="#fff" font-size="7" font-family="Geneva, Arial, sans-serif">Welcome</text>
+                  <path d="M405 178H511M405 186H497M405 194H504" stroke="#737870" stroke-width="2"/>
+                  <rect x="404" y="205" width="102" height="24" fill="#d1d1c8" stroke="#868980"/>
+                  <text x="455" y="220" fill="#383c39" text-anchor="middle" font-size="7" font-family="Geneva, Arial, sans-serif">Macintosh II</text>
+                  <rect x="686" y="148" width="34" height="32" fill="#e1e0d7" stroke="#73766f"/>
+                  <path d="M693 154H713V169H693Z" fill="#92958c"/>
+                  <text x="703" y="177" fill="#414641" text-anchor="middle" font-size="6" font-family="Geneva, Arial, sans-serif">Mac HD</text>
+                  <rect x="692" y="205" width="21" height="20" fill="#e4e3db" stroke="#777b74"/>
+                  <path d="M696 209H709V220H696Z" fill="#83877f"/>
+                  <text x="702" y="233" fill="#414641" text-anchor="middle" font-size="6" font-family="Geneva, Arial, sans-serif">Notes</text>
+                </g>
+
+                <g filter="url(#hardware-shadow)">
+                  <path d="M290 528L746 526L828 553L365 562Z" fill="#85867e" opacity=".7"/>
+                  <path d="M282 528L738 520L819 552L352 570Z" fill="url(#keyboard-face)" stroke="#8a8b82" stroke-width="3"/>
+                  <path d="M299 535L731 528L793 551L359 559Z" fill="#c3c1b5" stroke="#96978e"/>
+                  <g fill="#e9e7dc" stroke="#85867e" stroke-width="1">
+                    <path d="M309 538L342 537L348 544L315 545Z"/><path d="M349 537L382 536L388 543L355 544Z"/><path d="M389 536L422 535L428 542L395 543Z"/><path d="M429 535L462 534L468 541L435 542Z"/><path d="M469 534L502 533L508 540L475 541Z"/><path d="M509 533L542 532L548 539L515 540Z"/><path d="M549 532L582 531L588 538L555 539Z"/><path d="M589 531L622 530L628 537L595 538Z"/><path d="M629 530L662 529L668 536L635 537Z"/><path d="M669 529L702 528L708 535L675 536Z"/><path d="M709 528L737 528L758 535L715 535Z"/>
+                    <path d="M316 547L349 546L355 553L322 554Z"/><path d="M356 546L389 545L395 552L362 553Z"/><path d="M396 545L429 544L435 551L402 552Z"/><path d="M436 544L469 543L475 550L442 551Z"/><path d="M476 543L509 542L515 549L482 550Z"/><path d="M516 542L549 541L555 548L522 549Z"/><path d="M556 541L589 540L595 547L562 548Z"/><path d="M596 540L629 539L635 546L602 547Z"/><path d="M636 539L669 538L675 545L642 546Z"/><path d="M676 538L709 537L715 544L682 545Z"/>
+                    <path d="M332 556L365 555L371 562L338 563Z"/><path d="M372 555L405 554L411 561L378 562Z"/><path d="M412 554L445 553L451 560L418 561Z"/><path d="M452 553L485 552L491 559L458 560Z"/><path d="M492 552L525 551L531 558L498 559Z"/><path d="M532 551L565 550L571 557L538 558Z"/><path d="M572 550L605 549L611 556L578 557Z"/><path d="M612 549L645 548L651 555L618 556Z"/><path d="M652 548L685 547L691 554L658 555Z"/>
+                  </g>
+                  <path d="M725 562Q745 552 764 558Q777 563 769 574Q761 582 741 578Q721 576 725 562Z" fill="url(#plastic-face)" stroke="#85867e" stroke-width="2"/>
+                  <path d="M747 559Q750 566 749 575" fill="none" stroke="#a3a298" stroke-width="2"/>
+                  <path d="M752 564Q780 572 807 585" fill="none" stroke="#ded8c4" stroke-width="3"/>
+                </g>
+
+                <g opacity=".94">
+                  <path d="M151 497Q164 475 178 497L184 527H145Z" fill="#5e4938"/>
+                  <path d="M161 496V450M160 473L142 456M164 476L183 455" stroke="#5d4838" stroke-width="4"/>
+                  <path d="M135 456Q131 438 146 435Q155 438 160 454Q165 434 178 437Q192 444 180 462Q174 472 160 478Q147 473 135 456Z" fill="#7d986e"/>
+                  <path d="M157 448Q147 425 159 417Q172 429 164 450Z" fill="#96a781"/>
+                </g>
+
+                <g opacity=".9">
+                  <path d="M899 550L1006 547L1035 565L923 570Z" fill="#b7a58d" stroke="#685443" stroke-width="2"/>
+                  <path d="M923 570L1035 565V587L923 592Z" fill="#725641"/>
+                  <path d="M929 555L1002 553" stroke="#e5d7c3" stroke-width="3"/>
+                  <path d="M943 547V524H1004V550" fill="#d0c0a5" stroke="#75634d" stroke-width="2"/>
+                  <path d="M950 530H997V546H950Z" fill="#3b4e56"/>
+                  <path d="M954 534H971V542H954Z" fill="#a3b2a2"/>
+                  <path d="M977 534H993V542H977Z" fill="#b18c66"/>
+                </g>
+
+                <path d="M0 674Q251 658 525 663T1100 640V760H0Z" fill="#261f1b" opacity=".24"/>
+                <path d="M55 700H342M815 688H1050" stroke="#d7b17e" stroke-opacity=".14" stroke-width="2"/>
+              </svg>
+
+              <div class="screen-reflection" aria-hidden="true"></div>
+              <button class="hardware-power-switch" id="power-on-button" type="button" aria-label="Press the Macintosh II power switch to start it up">
+                <span class="switch-bezel"><span class="switch-button"><span class="power-glyph" aria-hidden="true">⏻</span></span></span>
+                <span class="switch-label">POWER</span>
+              </button>
+              <span class="switch-hint" id="switch-hint">PRESS TO POWER ON</span>
+            </div>
+
+            <p class="shutdown-safe" id="shutdown-safe">It is now safe to turn off your Macintosh II.</p>
+            <p class="scene-footnote" id="scene-footnote">The power switch is right beside the machine. Give it a press when you're ready.</p>
+          </div>
+
+          <div class="room-bottomline">
+            <span>MACINTOSH II <b>·</b> 1987</span>
+            <span>640K IS NOT ENOUGH MEMORY <i>✳</i></span>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>

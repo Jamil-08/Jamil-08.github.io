@@ -2,54 +2,284 @@ const siteWindow = document.querySelector("#site-window");
 const desktopMessage = document.querySelector("#desktop-message");
 const startButton = document.querySelector(".start-button");
 const startMenu = document.querySelector("#start-menu");
+const taskbarApps = document.querySelector(".taskbar-apps");
+const shutdownConfirm = document.querySelector("#shutdown-confirm");
+const shutdownScreen = document.querySelector("#shutdown-screen");
+const shutdownStatus = document.querySelector("#shutdown-status");
+const shutdownSafe = document.querySelector("#shutdown-safe");
+const powerOnButton = document.querySelector("#power-on-button");
+const sceneHeading = document.querySelector(".scene-heading");
+const sceneFootnote = document.querySelector("#scene-footnote");
+const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
+const windows = [...document.querySelectorAll(".window[data-window-id]")];
+const windowsById = new Map(windows.map((appWindow) => [appWindow.dataset.windowId, appWindow]));
+const closeTimers = new Map();
+let activeWindowId = "home";
+let highestWindowOrder = 6;
+let shutdownTimer;
+let bootTimer;
+
+function isVisible(appWindow) {
+  return !appWindow.hidden
+    && !appWindow.classList.contains("is-minimized")
+    && !appWindow.classList.contains("is-closed")
+    && !appWindow.classList.contains("is-closing");
+}
 
 function setStartMenuOpen(isOpen) {
   startMenu.hidden = !isOpen;
   startButton.setAttribute("aria-expanded", String(isOpen));
 }
 
-function restoreWindow() {
-  siteWindow.classList.remove("is-minimized", "is-closed");
-  desktopMessage.hidden = true;
+function updateMaximizeButton(appWindow) {
+  const maximizeButton = appWindow.querySelector('[data-window-action="maximize"]');
+  if (!maximizeButton) return;
+
+  const isMaximized = appWindow.classList.contains("is-maximized");
+  maximizeButton.textContent = isMaximized ? "❐" : "□";
+  maximizeButton.setAttribute("aria-label", isMaximized ? "Restore window" : "Maximize window");
 }
 
-document.querySelectorAll("[data-window-action]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const action = button.dataset.windowAction;
-    setStartMenuOpen(false);
+function updateTaskbarButton(appWindow) {
+  const windowId = appWindow.dataset.windowId;
+  let taskbarButton = taskbarApps.querySelector(`[data-taskbar-app="${windowId}"]`);
 
-    if (action === "minimize") {
-      siteWindow.classList.add("is-minimized");
-    } else if (action === "maximize") {
-      siteWindow.classList.toggle("is-maximized");
-    } else if (action === "close") {
-      siteWindow.classList.add("is-closed");
-      desktopMessage.hidden = false;
-    } else {
-      restoreWindow();
-    }
+  if (appWindow.hidden || appWindow.classList.contains("is-closed")) {
+    taskbarButton?.remove();
+    return;
+  }
+
+  if (!taskbarButton) {
+    taskbarButton = document.createElement("button");
+    taskbarButton.className = "taskbar-app";
+    taskbarButton.type = "button";
+    taskbarButton.dataset.taskbarApp = windowId;
+    taskbarButton.addEventListener("click", () => {
+      const target = windowsById.get(windowId);
+      if (!target) return;
+      if (isVisible(target) && activeWindowId === windowId) {
+        minimizeWindow(target);
+      } else {
+        openApp(windowId);
+      }
+    });
+
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = appWindow.querySelector(".titlebar-mark")?.textContent || "▣";
+    taskbarButton.append(icon, document.createTextNode(` ${appWindow.querySelector(".window-title span:last-child")?.textContent || windowId}`));
+    taskbarApps.append(taskbarButton);
+  }
+
+  taskbarButton.classList.toggle("is-active", activeWindowId === windowId && isVisible(appWindow));
+  taskbarButton.setAttribute("aria-pressed", String(activeWindowId === windowId && isVisible(appWindow)));
+}
+
+function focusWindow(appWindow) {
+  activeWindowId = appWindow.dataset.windowId;
+  highestWindowOrder += 1;
+  appWindow.style.zIndex = String(highestWindowOrder);
+  windows.forEach(updateTaskbarButton);
+}
+
+function findVisibleWindow() {
+  return windows
+    .filter(isVisible)
+    .sort((a, b) => Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0))[0];
+}
+
+function updateActiveWindow() {
+  const nextWindow = findVisibleWindow();
+  if (nextWindow) {
+    focusWindow(nextWindow);
+    return;
+  }
+  activeWindowId = "";
+  windows.forEach(updateTaskbarButton);
+}
+
+function openApp(windowId) {
+  const appWindow = windowsById.get(windowId);
+  if (!appWindow) return;
+
+  setStartMenuOpen(false);
+  desktopMessage.hidden = true;
+  window.clearTimeout(closeTimers.get(appWindow));
+  appWindow.hidden = false;
+  appWindow.classList.remove("is-minimized", "is-closed", "is-closing");
+  appWindow.classList.remove("is-opening");
+  void appWindow.offsetWidth;
+  appWindow.classList.add("is-opening");
+  window.setTimeout(() => appWindow.classList.remove("is-opening"), 280);
+  updateMaximizeButton(appWindow);
+  focusWindow(appWindow);
+}
+
+function finishClose(appWindow) {
+  appWindow.classList.remove("is-closing", "is-maximized", "is-minimized");
+  if (appWindow === siteWindow) {
+    appWindow.classList.add("is-closed");
+    desktopMessage.hidden = findVisibleWindow() !== undefined;
+  } else {
+    appWindow.hidden = true;
+  }
+  updateTaskbarButton(appWindow);
+  updateActiveWindow();
+}
+
+function closeWindow(appWindow) {
+  window.clearTimeout(closeTimers.get(appWindow));
+  appWindow.classList.remove("is-opening");
+  appWindow.classList.add("is-closing");
+  closeTimers.set(appWindow, window.setTimeout(() => finishClose(appWindow), 170));
+}
+
+function minimizeWindow(appWindow) {
+  appWindow.classList.remove("is-opening");
+  appWindow.classList.add("is-minimized");
+  updateTaskbarButton(appWindow);
+  updateActiveWindow();
+}
+
+function restoreDesktop() {
+  window.clearTimeout(shutdownTimer);
+  window.clearTimeout(bootTimer);
+  windows.forEach((appWindow) => {
+    appWindow.classList.remove("is-closing", "is-minimized", "is-closed", "is-maximized", "is-opening");
+    appWindow.hidden = appWindow !== siteWindow;
+    updateMaximizeButton(appWindow);
+    updateTaskbarButton(appWindow);
   });
+  desktopMessage.hidden = true;
+  shutdownScreen.hidden = true;
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
+  powerOnButton.disabled = false;
+  sceneHeading.textContent = "Good night, Macintosh.";
+  shutdownStatus.textContent = "The room is quiet. Your Macintosh II is ready for its next boot.";
+  shutdownSafe.textContent = "It is now safe to turn off your Macintosh II.";
+  sceneFootnote.textContent = "The power switch is right beside the machine. Give it a press when you're ready.";
+  switchHint.textContent = "PRESS TO POWER ON";
+  openApp("home");
+}
+
+document.addEventListener("click", (event) => {
+  const openButton = event.target.closest("[data-open-app]");
+  if (openButton) {
+    openApp(openButton.dataset.openApp);
+    return;
+  }
+
+  const taskbarRestore = event.target.closest("[data-window-action='restore']");
+  if (taskbarRestore) {
+    openApp("home");
+    return;
+  }
+
+  const control = event.target.closest("[data-window-action]");
+  if (control) {
+    const appWindow = control.closest(".window");
+    if (!appWindow) return;
+
+    const action = control.dataset.windowAction;
+    if (action === "minimize") {
+      minimizeWindow(appWindow);
+    } else if (action === "maximize") {
+      appWindow.classList.toggle("is-maximized");
+      updateMaximizeButton(appWindow);
+      focusWindow(appWindow);
+    } else if (action === "close") {
+      closeWindow(appWindow);
+    }
+    return;
+  }
+
+  if (!startMenu.hidden && !startMenu.contains(event.target) && !startButton.contains(event.target)) {
+    setStartMenuOpen(false);
+  }
 });
 
 startButton.addEventListener("click", () => {
   setStartMenuOpen(startMenu.hidden);
 });
 
-document.addEventListener("click", (event) => {
-  if (!startMenu.hidden && !startMenu.contains(event.target) && !startButton.contains(event.target)) {
-    setStartMenuOpen(false);
+document.querySelector("#shutdown-menu-item").addEventListener("click", () => {
+  setStartMenuOpen(false);
+  shutdownConfirm.hidden = false;
+  document.querySelector("#confirm-shutdown").focus();
+});
+
+function cancelShutdown() {
+  shutdownConfirm.hidden = true;
+  document.querySelector("#shutdown-menu-item").focus();
+}
+
+document.querySelector("#cancel-shutdown").addEventListener("click", cancelShutdown);
+document.querySelector("#cancel-shutdown-button").addEventListener("click", cancelShutdown);
+
+function returnToWebsite() {
+  shutdownScreen.classList.add("is-returning");
+  bootTimer = window.setTimeout(restoreDesktop, 850);
+}
+
+function startBootSequence() {
+  window.clearTimeout(shutdownTimer);
+  window.clearTimeout(bootTimer);
+  powerOnButton.disabled = true;
+  shutdownScreen.classList.remove("is-returning");
+  shutdownScreen.classList.add("is-booting");
+  sceneHeading.textContent = "A familiar little startup chime.";
+  shutdownStatus.textContent = "The CRT flickers on. Reading the system disk...";
+  shutdownSafe.textContent = "Starting up Macintosh II...";
+  sceneFootnote.textContent = "The hard disk is starting up. Just a moment...";
+  switchHint.textContent = "STARTING UP";
+
+  bootTimer = window.setTimeout(() => {
+    if (shutdownScreen.hidden) return;
+    shutdownScreen.classList.remove("is-booting");
+    shutdownScreen.classList.add("is-desktop");
+    sceneHeading.textContent = "Welcome back, Macintosh.";
+    shutdownStatus.textContent = "The Macintosh II desktop is ready.";
+    shutdownSafe.textContent = "Welcome to the Macintosh II desktop.";
+    sceneFootnote.textContent = "Desktop ready. Returning to your own desktop in a moment...";
+    switchHint.textContent = "SYSTEM READY";
+    bootTimer = window.setTimeout(returnToWebsite, 1000);
+  }, 2300);
+}
+
+document.querySelector("#confirm-shutdown").addEventListener("click", () => {
+  const isRestart = document.querySelector('input[name="shutdown-choice"]:checked').value === "restart";
+  shutdownConfirm.hidden = true;
+  shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-returning");
+  powerOnButton.disabled = false;
+  sceneHeading.textContent = isRestart ? "One moment, Macintosh." : "Good night, Macintosh.";
+  shutdownStatus.textContent = isRestart
+    ? "Restart requested. Your Macintosh II is powering down."
+    : "The room is quiet. Your Macintosh II is ready for its next boot.";
+  shutdownSafe.textContent = isRestart
+    ? "Restarting Macintosh II..."
+    : "It is now safe to turn off your Macintosh II.";
+  sceneFootnote.textContent = isRestart
+    ? "The startup sequence will begin in a moment..."
+    : "The power switch is right beside the machine. Give it a press when you're ready.";
+  switchHint.textContent = isRestart ? "RESTARTING" : "PRESS TO POWER ON";
+  shutdownScreen.hidden = false;
+  shutdownSafe.hidden = false;
+
+  if (isRestart) {
+    shutdownTimer = window.setTimeout(startBootSequence, 1000);
+  } else {
+    powerOnButton.focus();
   }
 });
+
+powerOnButton.addEventListener("click", startBootSequence);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setStartMenuOpen(false);
+    if (!shutdownConfirm.hidden) cancelShutdown();
   }
-});
-
-startMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", () => setStartMenuOpen(false));
 });
 
 function updateClock() {
@@ -64,6 +294,7 @@ window.setInterval(updateClock, 30_000);
 
 const navLinks = document.querySelectorAll(".nav-link[href^='#']");
 const sections = document.querySelectorAll("#home, #about, #projects");
+
 function updateActiveNav() {
   const activationLine = window.innerHeight * 0.35;
   const atPageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -78,6 +309,13 @@ function updateActiveNav() {
   });
 }
 
+windows.forEach((appWindow) => {
+  appWindow.addEventListener("pointerdown", () => {
+    if (isVisible(appWindow)) focusWindow(appWindow);
+  });
+});
+
 window.addEventListener("scroll", updateActiveNav, { passive: true });
 window.addEventListener("resize", updateActiveNav);
 updateActiveNav();
+windows.forEach(updateTaskbarButton);
