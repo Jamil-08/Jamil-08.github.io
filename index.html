@@ -18,6 +18,13 @@
           <circle cx="34" cy="12" r="2.4" fill="#f4d378"/>
           <circle cx="39" cy="17" r="2.4" fill="#f4d378"/>
         </symbol>
+        <symbol id="wallpaper-folder-symbol" viewBox="0 0 48 36">
+          <path d="M3 8a4 4 0 0 1 4-4h13l5 5h16a4 4 0 0 1 4 4v18H3Z" fill="#bc9146" stroke="#58452f" stroke-width="1.5"/>
+          <rect x="8" y="10" width="32" height="19" rx="1" fill="#e8e2c9" stroke="#58452f" stroke-width="1.5"/>
+          <circle cx="31" cy="16" r="3" fill="#e5b85e"/>
+          <path d="m10 26 8-8 5 5 5-6 10 9Z" fill="#59948a"/>
+          <path d="m3 17 42-2-3 16H6Z" fill="#d6aa59" stroke="#58452f" stroke-width="1.5"/>
+        </symbol>
       </svg>
       <div class="desktop-icons" aria-label="Desktop shortcuts">
         <button class="desktop-icon" type="button" data-open-app="computer" aria-label="Open My Computer">
@@ -39,6 +46,10 @@
         <button class="desktop-icon" type="button" data-open-app="games" aria-label="Open Games">
           <span class="icon-art icon-games" aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span>
           <span>Games</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open-app="wallpapers" aria-label="Open Wallpapers">
+          <span class="icon-art icon-wallpapers" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><use href="#wallpaper-folder-symbol"></use></svg></span>
+          <span>Wallpapers</span>
         </button>
       </div>
       <button class="desktop-icon readme-desktop-icon" type="button" data-open-app="readme" aria-label="Open READ ME in Notepad">
@@ -187,6 +198,41 @@
         </div>
       </section>
 
+      <section class="window app-window" id="wallpapers-app" data-window-id="wallpapers" aria-label="Wallpapers folder" hidden>
+        <header class="titlebar">
+          <div class="window-title"><span class="titlebar-mark" aria-hidden="true"><svg class="wallpaper-folder-icon" viewBox="0 0 48 36" focusable="false"><use href="#wallpaper-folder-symbol"></use></svg></span><span>Wallpapers — folder</span></div>
+          <div class="window-controls" aria-label="Window controls">
+            <button type="button" class="window-control" data-window-action="minimize" aria-label="Minimize Wallpapers">_</button>
+            <button type="button" class="window-control" data-window-action="maximize" aria-label="Maximize Wallpapers">□</button>
+            <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close Wallpapers">×</button>
+          </div>
+        </header>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">3 wallpaper files</span></div>
+        <div class="app-content wallpaper-content">
+          <p class="eyebrow">MAKE THIS DESKTOP YOURS</p>
+          <h2>Choose a wallpaper</h2>
+          <p class="app-intro">Pick a nostalgic desktop scene. Your choice is saved in this browser.</p>
+          <div class="wallpaper-grid" aria-label="Available desktop wallpapers">
+            <button class="wallpaper-card" type="button" data-wallpaper="teal" aria-pressed="false">
+              <span class="wallpaper-preview wallpaper-preview-teal" aria-hidden="true"><span>98</span></span>
+              <strong>Retro Teal</strong>
+              <small>The original desktop</small>
+            </button>
+            <button class="wallpaper-card" type="button" data-wallpaper="sunset" aria-pressed="false">
+              <span class="wallpaper-preview wallpaper-preview-sunset" aria-hidden="true"><span>GOLDEN HOUR</span></span>
+              <strong>Pixel Sunset</strong>
+              <small>Warm 90s horizons</small>
+            </button>
+            <button class="wallpaper-card" type="button" data-wallpaper="clouds" aria-pressed="false">
+              <span class="wallpaper-preview wallpaper-preview-clouds" aria-hidden="true"><span>DAYDREAM</span></span>
+              <strong>Cloudy Meadow</strong>
+              <small>Blue skies and green hills</small>
+            </button>
+          </div>
+          <p class="app-status" id="wallpaper-status" aria-live="polite">Choose a wallpaper to apply it to your desktop.</p>
+        </div>
+      </section>
+
       <section class="window app-window" id="computer-app" data-window-id="computer" aria-label="My Computer" hidden>
         <header class="titlebar">
           <div class="window-title"><span class="titlebar-mark" aria-hidden="true">▣</span><span>My Computer</span></div>
@@ -196,7 +242,7 @@
             <button type="button" class="window-control close-control" data-window-action="close" aria-label="Close My Computer">×</button>
           </div>
         </header>
-        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">4 items</span></div>
+        <div class="menu-strip"><span>File</span><span>Edit</span><span>View</span><span class="menu-hint">5 items</span></div>
         <div class="app-content computer-content">
           <p class="eyebrow">WELCOME TO MY COMPUTER</p>
           <h2>Where do you want to go?</h2>
@@ -205,9 +251,10 @@
             <button type="button" data-open-app="about"><span class="computer-item-icon icon-folder" aria-hidden="true">▰</span><strong>About me</strong><small>Background & interests</small></button>
             <button type="button" data-open-app="projects"><span class="computer-item-icon icon-notes" aria-hidden="true">▤</span><strong>My projects</strong><small>Things I've worked on</small></button>
             <button type="button" data-open-app="games"><span class="computer-item-icon icon-games" aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span><strong>Games</strong><small>Your game collection</small></button>
+            <button type="button" data-open-app="wallpapers"><span class="computer-item-icon wallpaper-folder-icon" aria-hidden="true"><svg viewBox="0 0 48 36" focusable="false"><use href="#wallpaper-folder-symbol"></use></svg></span><strong>Wallpapers</strong><small>Change your desktop background</small></button>
             <button type="button" data-open-app="home"><span class="computer-item-icon icon-computer" aria-hidden="true">✿</span><strong>Personal website</strong><small>Back to the home page</small></button>
           </div>
-          <p class="app-status">4 objects · Select an icon to open it</p>
+          <p class="app-status">5 objects · Select an icon to open it</p>
         </div>
       </section>
 
@@ -357,15 +404,6 @@
         <div class="system-tray">
           <span class="tray-symbol" aria-hidden="true">◖</span>
           <span class="tray-language" id="language-indicator" lang="en" aria-label="Website language: English" title="Website language: English">ENG</span>
-          <span class="battery-indicator" id="battery-indicator" role="img" aria-label="Device battery status" hidden>
-            <svg class="battery-icon" viewBox="0 0 24 14" aria-hidden="true" focusable="false">
-              <rect class="battery-outline" x="1" y="2" width="19" height="10" rx="1"/>
-              <rect class="battery-level" id="battery-level" x="3" y="4" width="15" height="6" rx=".5"/>
-              <path class="battery-terminal" d="M22 5v4"/>
-            </svg>
-            <span id="battery-percent">--%</span>
-            <span id="battery-charging" aria-hidden="true" hidden>⚡</span>
-          </span>
           <time id="clock" aria-label="Current time">--:--</time>
         </div>
       </footer>
@@ -377,6 +415,7 @@
           <button type="button" data-open-app="about"><span aria-hidden="true">▰</span> About me</button>
           <button type="button" data-open-app="projects"><span aria-hidden="true">▤</span> My projects</button>
           <button type="button" data-open-app="games"><span aria-hidden="true"><svg class="game-controller-icon" viewBox="0 0 48 32" focusable="false"><use href="#game-controller-symbol"></use></svg></span> Games</button>
+          <button type="button" data-open-app="wallpapers"><span aria-hidden="true"><svg class="wallpaper-folder-icon" viewBox="0 0 48 36" focusable="false"><use href="#wallpaper-folder-symbol"></use></svg></span> Wallpapers</button>
           <a href="https://github.com/Jamil-08/Jamil-08.github.io" target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span> GitHub</a>
           <button type="button" class="shutdown-menu-item" id="shutdown-menu-item"><span aria-hidden="true">⏻</span> Shut Down...</button>
         </div>

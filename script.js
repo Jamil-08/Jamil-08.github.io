@@ -16,10 +16,9 @@ const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
-const batteryIndicator = document.querySelector("#battery-indicator");
-const batteryLevel = document.querySelector("#battery-level");
-const batteryPercent = document.querySelector("#battery-percent");
-const batteryCharging = document.querySelector("#battery-charging");
+const wallpaperButtons = [...document.querySelectorAll("[data-wallpaper]")];
+const wallpaperStatus = document.querySelector("#wallpaper-status");
+const wallpaperStorageKey = "jamil-desktop-wallpaper";
 const gamesLibrary = document.querySelector("#games-library");
 const gamePanels = [...document.querySelectorAll("[data-game-panel]")].map((panel) => ({
   id: panel.dataset.gamePanel,
@@ -329,6 +328,12 @@ document.addEventListener("pointerup", finishWindowDrag);
 document.addEventListener("pointercancel", finishWindowDrag);
 
 document.addEventListener("click", (event) => {
+  const wallpaperButton = event.target.closest("[data-wallpaper]");
+  if (wallpaperButton) {
+    applyWallpaper(wallpaperButton.dataset.wallpaper);
+    return;
+  }
+
   const gameLauncher = event.target.closest("[data-launch-game]");
   if (gameLauncher) {
     launchGame(gameLauncher.dataset.launchGame);
@@ -517,43 +522,50 @@ function updateClock() {
   }).format(new Date());
 }
 
-function updateBatteryIndicator(battery) {
-  if (!Number.isFinite(battery.level)) {
-    console.warn("Battery API returned a non-finite battery level.");
-    return;
+function applyWallpaper(wallpaperId, savePreference = true) {
+  const selectedButton = wallpaperButtons.find((button) => button.dataset.wallpaper === wallpaperId);
+  if (!selectedButton) {
+    throw new Error(`Unknown wallpaper "${wallpaperId}".`);
   }
 
-  const level = Math.max(0, Math.min(1, battery.level));
-  const percent = Math.round(level * 100);
-  const charging = battery.charging;
-  batteryLevel.setAttribute("width", String(15 * level));
-  batteryPercent.textContent = `${percent}%`;
-  batteryIndicator.classList.toggle("is-low", percent <= 20);
-  batteryIndicator.classList.toggle("is-charging", charging);
-  batteryIndicator.title = `Battery ${percent}% · ${charging ? "charging" : "discharging"}`;
-  batteryIndicator.setAttribute("aria-label", `Battery ${percent}%, ${charging ? "charging" : "discharging"}`);
-  batteryCharging.hidden = !charging;
-  batteryIndicator.hidden = false;
+  desktop.classList.remove(...wallpaperButtons.map((button) => `wallpaper-${button.dataset.wallpaper}`));
+  desktop.classList.add(`wallpaper-${wallpaperId}`);
+  wallpaperButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button === selectedButton));
+  });
+
+  const wallpaperName = selectedButton.querySelector("strong").textContent;
+  wallpaperStatus.textContent = `${wallpaperName} is active.`;
+  if (!savePreference) return;
+
+  try {
+    window.localStorage.setItem(wallpaperStorageKey, wallpaperId);
+  } catch (error) {
+    console.warn("Could not save the selected desktop wallpaper.", error);
+    wallpaperStatus.textContent = `${wallpaperName} is active, but this browser could not save the choice.`;
+  }
 }
 
-async function initializeBatteryIndicator() {
-  if (typeof navigator.getBattery !== "function") return;
-
-  let battery;
+function initializeWallpaper() {
+  let savedWallpaper;
   try {
-    battery = await navigator.getBattery();
+    savedWallpaper = window.localStorage.getItem(wallpaperStorageKey);
   } catch (error) {
-    console.warn("Could not read the device battery status.", error);
+    console.warn("Could not restore the saved desktop wallpaper.", error);
+    applyWallpaper("teal", false);
+    wallpaperStatus.textContent = "The classic wallpaper is active; this browser could not restore a saved choice.";
     return;
   }
 
-  updateBatteryIndicator(battery);
-  battery.addEventListener("levelchange", () => updateBatteryIndicator(battery));
-  battery.addEventListener("chargingchange", () => updateBatteryIndicator(battery));
+  const isSavedWallpaperAvailable = wallpaperButtons.some((button) => button.dataset.wallpaper === savedWallpaper);
+  if (savedWallpaper && !isSavedWallpaperAvailable) {
+    console.warn(`Saved desktop wallpaper "${savedWallpaper}" is unavailable.`);
+  }
+  applyWallpaper(isSavedWallpaperAvailable ? savedWallpaper : "teal", false);
 }
 
 updateClock();
-initializeBatteryIndicator();
+initializeWallpaper();
 window.setInterval(updateClock, 30_000);
 
 const navLinks = document.querySelectorAll(".nav-link[href^='#']");

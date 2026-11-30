@@ -57,6 +57,38 @@ a:focus-visible {
     linear-gradient(135deg, #21898a 0%, #126c72 48%, #155b67 100%);
 }
 
+.desktop.wallpaper-teal {
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(245, 204, 139, .25), transparent 25%),
+    radial-gradient(ellipse at 14% 82%, rgba(165, 230, 187, .17), transparent 27%),
+    linear-gradient(135deg, #21898a 0%, #126c72 48%, #155b67 100%);
+}
+
+.desktop.wallpaper-sunset {
+  background:
+    radial-gradient(circle at 75% 34%, #ffe6aa 0 7%, transparent 7.3%),
+    linear-gradient(155deg, transparent 0 57%, #344a59 57.2% 100%),
+    linear-gradient(205deg, transparent 0 61%, #425d6a 61.2% 100%),
+    linear-gradient(180deg, #655783 0%, #c77182 50%, #f3bb79 74%, #31566a 74.2%, #203f52 100%);
+}
+
+.desktop.wallpaper-clouds {
+  background:
+    radial-gradient(ellipse at 64% 22%, #fff8df 0 5%, transparent 5.3%),
+    radial-gradient(ellipse at 72% 21%, #fff8df 0 7%, transparent 7.3%),
+    radial-gradient(ellipse at 81% 23%, #fff8df 0 5%, transparent 5.3%),
+    radial-gradient(ellipse at 22% 37%, rgba(255, 248, 223, .92) 0 5%, transparent 5.3%),
+    radial-gradient(ellipse at 31% 36%, rgba(255, 248, 223, .92) 0 7%, transparent 7.3%),
+    radial-gradient(ellipse at 40% 38%, rgba(255, 248, 223, .92) 0 5%, transparent 5.3%),
+    linear-gradient(180deg, transparent 0 70%, #52794f 70.2% 100%),
+    linear-gradient(180deg, #79b7d4 0%, #c5e1d4 70%, #8da969 70.2% 100%);
+}
+
+.desktop.wallpaper-sunset::after,
+.desktop.wallpaper-clouds::after {
+  display: none;
+}
+
 .desktop.is-powered-off > :not(#shutdown-screen) {
   display: none !important;
 }
@@ -162,6 +194,15 @@ a:focus-visible {
 
 .icon-games {
   color: #a9e3be;
+}
+
+.icon-wallpapers {
+  color: #f0d48a;
+}
+
+.icon-wallpapers svg {
+  width: 42px;
+  height: 32px;
 }
 
 .icon-home {
@@ -304,6 +345,11 @@ a:focus-visible {
   left: clamp(16px, calc(50vw - 95px), 58vw);
 }
 
+#wallpapers-app {
+  top: clamp(22px, 17vh, 132px);
+  left: clamp(16px, calc(50vw - 280px), 56vw);
+}
+
 #readme-app {
   top: clamp(20px, calc(50vh - 180px), 45vh);
   left: clamp(16px, calc(50vw - 280px), 50vw);
@@ -312,7 +358,8 @@ a:focus-visible {
 #computer-app.is-maximized,
 #about-app.is-maximized,
 #projects-app.is-maximized,
-#games-app.is-maximized {
+#games-app.is-maximized,
+#wallpapers-app.is-maximized {
   top: 0;
   left: 0;
   width: auto;
@@ -1061,45 +1108,6 @@ h2 {
   font-weight: 700;
 }
 
-.battery-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #455b5b;
-  font-size: 9px;
-  white-space: nowrap;
-}
-
-.battery-indicator[hidden],
-#battery-charging[hidden] {
-  display: none;
-}
-
-.battery-icon {
-  width: 20px;
-  height: 12px;
-  overflow: visible;
-}
-
-.battery-outline,
-.battery-terminal {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-.battery-level {
-  fill: #387c62;
-}
-
-.battery-indicator.is-low .battery-level {
-  fill: #c33f38;
-}
-
-.battery-indicator.is-charging .battery-level {
-  fill: #287c79;
-}
-
 .start-menu {
   position: fixed;
   z-index: 110;
@@ -1198,6 +1206,24 @@ h2 {
 .start-menu-items .game-controller-icon {
   width: 23px;
   height: 16px;
+}
+
+.start-menu-items .wallpaper-folder-icon {
+  width: 23px;
+  height: 18px;
+}
+
+.computer-item-icon.wallpaper-folder-icon svg {
+  display: block;
+  width: 34px;
+  height: 26px;
+  margin: auto;
+}
+
+.titlebar-mark .wallpaper-folder-icon {
+  width: 24px;
+  height: 18px;
+  vertical-align: middle;
 }
 
 .start-menu-items button:hover span {
@@ -1420,6 +1446,114 @@ button.game-folder-card:focus-visible {
 .game-folder-card small {
   color: #657571;
   font-size: 9px;
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wallpaper-card {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #c5cabe;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .42);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease, border-color .16s ease;
+}
+
+.wallpaper-card:hover {
+  background: rgba(202, 235, 212, .78);
+  transform: translateY(-2px);
+}
+
+.wallpaper-card[aria-pressed="true"] {
+  border-color: #176f72;
+  background: rgba(202, 235, 212, .72);
+  box-shadow: inset 0 0 0 1px rgba(23, 111, 114, .22);
+}
+
+.wallpaper-card:focus-visible {
+  outline: 2px solid #176f72;
+  outline-offset: 3px;
+}
+
+.wallpaper-preview {
+  position: relative;
+  display: block;
+  height: 82px;
+  overflow: hidden;
+  border: 1px solid rgba(26, 46, 50, .35);
+}
+
+.wallpaper-preview-teal {
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(245, 204, 139, .4), transparent 25%),
+    radial-gradient(ellipse at 14% 82%, rgba(165, 230, 187, .24), transparent 27%),
+    linear-gradient(135deg, #21898a 0%, #126c72 48%, #155b67 100%);
+}
+
+.wallpaper-preview-sunset {
+  background:
+    radial-gradient(circle at 75% 34%, #ffe6aa 0 12%, transparent 12.5%),
+    linear-gradient(155deg, transparent 0 57%, #344a59 57.2% 100%),
+    linear-gradient(205deg, transparent 0 61%, #425d6a 61.2% 100%),
+    linear-gradient(180deg, #655783 0%, #c77182 50%, #f3bb79 74%, #31566a 74.2%, #203f52 100%);
+}
+
+.wallpaper-preview-clouds {
+  background:
+    radial-gradient(ellipse at 64% 22%, #fff8df 0 10%, transparent 10.5%),
+    radial-gradient(ellipse at 75% 21%, #fff8df 0 14%, transparent 14.5%),
+    radial-gradient(ellipse at 86% 23%, #fff8df 0 10%, transparent 10.5%),
+    linear-gradient(180deg, transparent 0 70%, #52794f 70.2% 100%),
+    linear-gradient(180deg, #79b7d4 0%, #c5e1d4 70%, #8da969 70.2% 100%);
+}
+
+.wallpaper-preview::after {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(244, 246, 202, .58) .6px, transparent .7px);
+  background-size: 8px 8px;
+  content: "";
+  pointer-events: none;
+}
+
+.wallpaper-preview > span {
+  position: absolute;
+  z-index: 1;
+  bottom: 6px;
+  left: 7px;
+  color: #fff8df;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-shadow: 1px 1px 2px rgba(20, 42, 48, .8);
+}
+
+.wallpaper-card strong {
+  font-size: 10px;
+}
+
+.wallpaper-card small {
+  color: #657571;
+  font-size: 9px;
+}
+
+.wallpaper-content > h2 {
+  margin-bottom: 7px;
+}
+
+.wallpaper-content .app-intro {
+  margin-bottom: 16px;
 }
 
 .game-toolbar {
@@ -1915,6 +2049,7 @@ button.game-folder-card:focus-visible {
     right: auto;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
     margin: -10px 0 18px;
@@ -1924,6 +2059,7 @@ button.game-folder-card:focus-visible {
   #about-app,
   #projects-app,
   #games-app,
+  #wallpapers-app,
   #readme-app {
     top: 8vh;
     left: 12px;
@@ -1932,6 +2068,14 @@ button.game-folder-card:focus-visible {
 
   .desktop-icon {
     width: 70px;
+  }
+
+  .wallpaper-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wallpaper-preview {
+    height: 100px;
   }
 
   .sticker-top {
