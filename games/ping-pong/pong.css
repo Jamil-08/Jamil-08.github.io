@@ -34,6 +34,51 @@ body {
   font-size: 15px;
 }
 
+#game-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-controls,
+.paddle-controls,
+.paddle-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.paddle-controls {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.paddle-control strong {
+  font-size: 10px;
+}
+
+#game-controls button {
+  min-width: 34px;
+  min-height: 34px;
+  border: 1px solid #d5cda8;
+  color: #eef4dd;
+  background: #1d3940;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+
+#game-controls button:hover,
+#game-controls button:focus-visible {
+  background: #286f79;
+}
+
+#game-controls [data-start-game] {
+  padding: 0 8px;
+  font-size: 10px;
+}
+
 #game {
   display: block;
   width: min(100%, 640px);
@@ -42,4 +87,31 @@ body {
   margin: auto;
   border: 2px solid #d5cda8;
   background: #000;
+}
+
+@media (max-width: 480px) {
+  #game-controls {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .start-controls,
+  .paddle-controls {
+    justify-content: center;
+  }
+
+  .paddle-controls {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .paddle-control {
+    flex: 1;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .paddle-control strong {
+    font-size: 9px;
+  }
 }

@@ -9,9 +9,27 @@
   <body>
     <header id="game-instructions">
       <strong>Ping Pong</strong>
-      <span>Press 1 for one player or 2 for two players.</span>
-      <span>Player 1: Q/A · Player 2: P/L · Esc: quit</span>
+      <span>Start with a button or press 1 for one player / 2 for two players.</span>
+      <span>Keyboard: Q/A · P/L · Esc to quit. Touch players can use the controls.</span>
     </header>
+    <div id="game-controls" aria-label="Ping Pong controls">
+      <div class="start-controls">
+        <button type="button" data-start-game="1">Start 1 player</button>
+        <button type="button" data-start-game="2">Start 2 players</button>
+      </div>
+      <div class="paddle-controls">
+        <div class="paddle-control">
+          <strong>Player 1</strong>
+          <button type="button" data-pong-key="q" aria-label="Player 1 move up">↑</button>
+          <button type="button" data-pong-key="a" aria-label="Player 1 move down">↓</button>
+        </div>
+        <div class="paddle-control">
+          <strong>Player 2</strong>
+          <button type="button" data-pong-key="p" aria-label="Player 2 move up">↑</button>
+          <button type="button" data-pong-key="l" aria-label="Player 2 move down">↓</button>
+        </div>
+      </div>
+    </div>
     <canvas id="game" width="640" height="480">
       Your browser does not support canvas. Use the game controls above to play Ping Pong.
     </canvas>
@@ -20,6 +38,43 @@
     <script>
       Game.ready(function () {
         Game.start("game", Pong, { sound: true, stats: false, footprints: false, predictions: false });
+      });
+
+      function dispatchGameKey(type, key) {
+        var keyCode = key.toUpperCase().charCodeAt(0);
+        document.dispatchEvent(new KeyboardEvent(type, {
+          bubbles: true,
+          key: key,
+          code: "Key" + key.toUpperCase(),
+          keyCode: keyCode,
+          which: keyCode
+        }));
+      }
+
+      document.querySelectorAll("[data-start-game]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          dispatchGameKey("keydown", button.dataset.startGame);
+        });
+      });
+
+      document.querySelectorAll("[data-pong-key]").forEach(function (button) {
+        var key = button.dataset.pongKey;
+        var releaseKey = function () {
+          dispatchGameKey("keyup", key);
+        };
+
+        button.addEventListener("pointerdown", function (event) {
+          event.preventDefault();
+          button.setPointerCapture(event.pointerId);
+          dispatchGameKey("keydown", key);
+        });
+        button.addEventListener("pointerup", releaseKey);
+        button.addEventListener("pointercancel", releaseKey);
+        button.addEventListener("lostpointercapture", releaseKey);
+        button.addEventListener("click", function () {
+          dispatchGameKey("keydown", key);
+          releaseKey();
+        });
       });
     </script>
   </body>
