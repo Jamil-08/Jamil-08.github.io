@@ -579,8 +579,6 @@ h1 span {
 
 .portrait-placeholder {
   position: relative;
-  display: grid;
-  place-items: center;
   height: 208px;
   overflow: hidden;
   background:
@@ -589,58 +587,12 @@ h1 span {
     linear-gradient(145deg, #d6efca, #73bec0 53%, #328388);
 }
 
-.portrait-placeholder::before,
-.portrait-placeholder::after {
-  position: absolute;
-  bottom: -34px;
-  width: 200px;
-  height: 110px;
-  border-radius: 50%;
-  background: rgba(36, 102, 98, .36);
-  content: "";
-}
-
-.portrait-placeholder::after {
-  right: -77px;
-  bottom: -52px;
-  background: rgba(238, 210, 146, .5);
-}
-
-.portrait-sun {
-  position: absolute;
-  top: 27px;
-  right: 34px;
-  width: 49px;
-  height: 49px;
-  border-radius: 50%;
-  background: #f4d378;
-  box-shadow: 0 0 0 9px rgba(244, 211, 120, .2);
-}
-
-.portrait-head {
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  border: 3px solid rgba(255, 249, 218, .8);
-  border-radius: 50%;
-  color: #fcf8de;
-  background: rgba(36, 101, 100, .55);
-  font-family: "DM Mono", monospace;
-  font-size: 28px;
-  box-shadow: 0 6px 0 rgba(27, 74, 73, .15);
-}
-
-.portrait-caption {
-  position: absolute;
-  z-index: 2;
-  bottom: 9px;
-  color: #fffef4;
-  font-family: "DM Mono", monospace;
-  font-size: 8px;
-  letter-spacing: .1em;
-  text-shadow: 1px 1px 2px #1e686a;
+.portrait-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .sparkle {

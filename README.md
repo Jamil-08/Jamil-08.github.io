@@ -4,7 +4,7 @@ A one-page portfolio styled as a slightly scruffy Windows 98 desktop, made for t
 
 ## Personalize it
 
-- Replace the profile illustration in `index.html` with a real profile photo and update its alternative text.
+- The hero photo uses the public GitHub avatar for `Jamil-08`; change its image URL in `index.html` to use a different photo.
 - Rewrite the About section with your own background, qualifications, and activities.
 - Replace each project card's prompt with its title, description, and project photos or screenshots.
 - Update the footer year and GitHub URL if your repository changes.
