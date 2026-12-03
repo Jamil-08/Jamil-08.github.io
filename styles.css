@@ -1878,6 +1878,10 @@ button.game-folder-card:focus-visible {
   pointer-events: none;
 }
 
+.virus-simulation.is-crashed .virus-simulation-banner {
+  display: none;
+}
+
 .virus-crash-card {
   position: absolute;
   z-index: 4;
@@ -1891,6 +1895,10 @@ button.game-folder-card:focus-visible {
   background: #001b80;
   font-family: "DM Mono", "Courier New", monospace;
   animation: virus-crash-in .2s steps(2, end) both;
+}
+
+.virus-simulation.is-crashed .virus-crash-card {
+  inset: 0;
 }
 
 .virus-crash-card p,
@@ -1907,6 +1915,40 @@ button.game-folder-card:focus-visible {
 .virus-crash-card h2 {
   font-size: clamp(25px, 6vw, 48px);
   letter-spacing: -.04em;
+}
+
+.virus-reset-button {
+  min-width: 88px;
+  min-height: 30px;
+  margin-top: 5px;
+  padding: 4px 16px;
+  border: 2px solid #fffef4;
+  border-right-color: #68728b;
+  border-bottom-color: #68728b;
+  color: #17213d;
+  background: #d6d7cd;
+  box-shadow: inset 1px 1px 0 #f4f3e8, inset -1px -1px 0 #a6aaa1;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s ease, box-shadow .12s ease;
+}
+
+.virus-reset-button:hover {
+  background: #e4e6dc;
+}
+
+.virus-reset-button:active {
+  border-color: #68728b;
+  border-right-color: #fffef4;
+  border-bottom-color: #fffef4;
+  box-shadow: inset 1px 1px 0 #a6aaa1;
+}
+
+.virus-reset-button:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 4px;
 }
 
 .shutdown-confirm[hidden],
@@ -2158,49 +2200,6 @@ button.game-folder-card:focus-visible {
 .hardware-power-switch:focus-visible {
   outline: 2px solid #f1ce7c;
   outline-offset: 4px;
-}
-
-.crash-reset-button {
-  position: absolute;
-  z-index: 210;
-  bottom: clamp(26px, 8vh, 72px);
-  left: 50%;
-  min-width: 88px;
-  min-height: 30px;
-  padding: 4px 16px;
-  border: 2px solid #fffef4;
-  border-right-color: #6b716d;
-  border-bottom-color: #6b716d;
-  color: #1d292b;
-  background: #d6d7cd;
-  box-shadow: inset 1px 1px 0 #f4f3e8, inset -1px -1px 0 #a6aaa1;
-  font-family: Tahoma, Verdana, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  pointer-events: auto;
-  transform: translateX(-50%);
-  cursor: pointer;
-  transition: background .12s ease, box-shadow .12s ease;
-}
-
-.crash-reset-button:hover {
-  background: #e4e6dc;
-}
-
-.crash-reset-button:active {
-  border-color: #6b716d;
-  border-right-color: #fffef4;
-  border-bottom-color: #fffef4;
-  box-shadow: inset 1px 1px 0 #a6aaa1;
-}
-
-.crash-reset-button:focus-visible {
-  outline: 2px dashed #f1ce7c;
-  outline-offset: 4px;
-}
-
-.crash-reset-button[hidden] {
-  display: none;
 }
 
 .switch-bezel {

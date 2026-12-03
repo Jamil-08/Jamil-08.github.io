@@ -19,7 +19,7 @@ const sceneEyebrow = document.querySelector("#scene-eyebrow");
 const sceneFootnote = document.querySelector("#scene-footnote");
 const switchHint = document.querySelector("#switch-hint");
 const clock = document.querySelector("#clock");
-const crashResetButton = document.querySelector("#crash-reset-button");
+const virusResetButton = document.querySelector("#virus-reset-button");
 const wallpaperButtons = [...document.querySelectorAll("[data-wallpaper]")];
 const wallpaperStatus = document.querySelector("#wallpaper-status");
 const wallpaperStorageKey = "jamil-desktop-wallpaper";
@@ -257,7 +257,6 @@ function restoreDesktop() {
   window.scrollTo({ top: 0, behavior: "instant" });
   shutdownScreen.hidden = true;
   shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out", "is-virus-crash");
-  crashResetButton.hidden = true;
   shutdownScreen.style.removeProperty("--monitor-zoom");
   shutdownScreen.style.removeProperty("--monitor-x");
   shutdownScreen.style.removeProperty("--monitor-y");
@@ -544,8 +543,6 @@ function stopVirusSimulation() {
   virusSimulation.hidden = true;
   virusSimulation.classList.remove("is-crashed");
   virusCrashCard.hidden = true;
-  shutdownScreen.classList.remove("is-virus-crash");
-  crashResetButton.hidden = true;
   virusPopupStage.replaceChildren();
 
   const gamesApp = windowsById.get("games");
@@ -553,6 +550,7 @@ function stopVirusSimulation() {
 }
 
 function finishVirusShutdown() {
+  window.clearTimeout(virusPopupTimer);
   virusPopupTimer = undefined;
   virusSimulationActive = false;
   virusSimulation.hidden = true;
@@ -560,19 +558,28 @@ function finishVirusShutdown() {
   virusCrashCard.hidden = true;
   virusPopupStage.replaceChildren();
   shutdownConfirm.hidden = true;
-  prepareClosedDesktop();
-  desktop.classList.add("is-powered-off");
-  shutdownScreen.hidden = false;
   shutdownScreen.classList.remove("is-restarting", "is-booting", "is-desktop", "is-shutdown", "is-zooming-in", "is-zooming-out");
-  shutdownScreen.classList.add("is-shutdown", "is-virus-crash");
-  crashResetButton.hidden = false;
-  sceneEyebrow.textContent = "SIMULATION COMPLETE";
-  sceneHeading.textContent = "The system crashed.";
-  shutdownStatus.textContent = "The pop-up ads overwhelmed the simulated desktop. No files or settings were changed.";
-  shutdownSafe.textContent = "Press RESET or the Macintosh II power switch to boot again.";
-  sceneFootnote.textContent = "The real computer and browser remain safe.";
-  switchHint.textContent = "PRESS TO POWER ON";
-  powerOnButton.disabled = false;
+  sceneEyebrow.textContent = "RESETTING";
+  sceneHeading.textContent = "Restarting your computer.";
+  shutdownStatus.textContent = "The simulated system is shutting down before it restarts.";
+  shutdownSafe.textContent = "The computer will boot automatically in a moment.";
+  sceneFootnote.textContent = "This is only a page animation.";
+  switchHint.textContent = "SHUTTING DOWN";
+  shutdownScreen.hidden = false;
+  shutdownSafe.hidden = false;
+  showWebsiteMaximized();
+  setMonitorZoomVariables();
+  shutdownScreen.classList.add("is-zooming-out");
+
+  const transitionDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1300;
+  shutdownTimer = window.setTimeout(() => {
+    shutdownScreen.classList.remove("is-zooming-out");
+    shutdownScreen.classList.add("is-shutdown");
+    desktop.classList.add("is-powered-off");
+    shutdownStatus.textContent = "Reset complete. Starting up Macintosh II...";
+    switchHint.textContent = "RESETTING";
+    shutdownTimer = window.setTimeout(startBootSequence, 700);
+  }, transitionDuration);
 }
 
 function startVirusSimulation() {
@@ -591,7 +598,7 @@ function startVirusSimulation() {
     if (popupCount === 14) {
       virusSimulation.classList.add("is-crashed");
       virusCrashCard.hidden = false;
-      virusPopupTimer = window.setTimeout(finishVirusShutdown, 1300);
+      virusPopupTimer = undefined;
       return;
     }
 
@@ -620,7 +627,6 @@ function returnToDesktop() {
 function startBootSequence() {
   window.clearTimeout(shutdownTimer);
   window.clearTimeout(bootTimer);
-  crashResetButton.hidden = true;
   powerOnButton.disabled = true;
   shutdownScreen.classList.remove("is-zooming-in", "is-zooming-out", "is-shutdown", "is-virus-crash");
   shutdownScreen.classList.add("is-booting");
@@ -681,7 +687,7 @@ document.querySelector("#confirm-shutdown").addEventListener("click", () => {
 });
 
 powerOnButton.addEventListener("click", startBootSequence);
-crashResetButton.addEventListener("click", startBootSequence);
+virusResetButton.addEventListener("click", finishVirusShutdown);
 document.querySelector("[data-cancel-virus]").addEventListener("click", stopVirusSimulation);
 
 document.addEventListener("keydown", (event) => {
